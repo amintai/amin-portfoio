@@ -12,6 +12,7 @@ yarn dev          # http://localhost:3000
 yarn verify       # lint, types and tests
 yarn build        # writes the site to build/client
 yarn test:build   # checks the built site
+yarn test:links   # checks every link in the built site
 yarn preview      # serves the built site
 ```
 

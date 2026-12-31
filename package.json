@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "typecheck": "react-router typegen && tsc",
     "verify": "yarn lint && yarn typecheck && yarn test",
-    "test:build": "vitest run --config vitest.build.config.ts"
+    "test:build": "vitest run --config vitest.build.config.ts",
+    "test:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/source-sans-3": "^6.0.2",

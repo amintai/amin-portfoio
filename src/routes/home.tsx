@@ -5,7 +5,7 @@ import { Section } from "../components/Section";
 import { articles } from "../content/articles";
 import { roles } from "../content/experience";
 import { labItems } from "../content/lab";
-import { profile } from "../content/profile";
+import { profile, SITE_URL } from "../content/profile";
 import { readEntries } from "../lib/content.server";
 import { formatRange } from "../lib/dates";
 import { pageMeta } from "../lib/meta";
@@ -40,6 +40,15 @@ export const meta = () =>
     title: "Home",
     description: `${profile.title} at ${profile.employer}. ${profile.summary}`,
     path: "/",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: profile.name,
+      url: SITE_URL,
+      jobTitle: profile.title,
+      worksFor: { "@type": "Organization", name: profile.employer },
+      sameAs: profile.links.map(({ href }) => href),
+    },
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {

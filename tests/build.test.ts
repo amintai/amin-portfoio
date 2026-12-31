@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { SITE_URL } from "../src/content/profile";
+import { profile, SITE_URL } from "../src/content/profile";
 import { publicPaths } from "../src/lib/content.server";
 import vercel from "../vercel.json";
 
@@ -61,4 +61,20 @@ test("the main pages are all built", () => {
   expect(publicPaths()).toEqual(
     expect.arrayContaining(["/", "/work", "/writing", "/lab", "/about", "/resume"])
   );
+});
+
+test("the home page describes Amin as structured data", () => {
+  const json = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(readPage("/"))?.[1];
+  expect(JSON.parse(json ?? "{}")).toMatchObject({
+    "@type": "Person",
+    name: profile.name,
+    jobTitle: profile.title,
+    worksFor: { "@type": "Organization", name: profile.employer },
+    sameAs: profile.links.map(({ href }) => href),
+  });
+});
+
+test("the sharing image is a 1200 by 630 PNG", () => {
+  const png = readFileSync("build/client/og.png");
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
