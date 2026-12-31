@@ -4,12 +4,13 @@ import { Section } from "../components/Section";
 import { Skills } from "../components/Skills";
 import { awards, education } from "../content/experience";
 import { formatRange } from "../lib/dates";
-import { pageMeta } from "../lib/meta";
+import { pageMeta, profilePageJsonLd } from "../lib/meta";
 
 const description =
   "How I went from building frontend features to working on architecture, reliability and how teams make decisions.";
 
-export const meta = () => pageMeta({ title: "About", description, path: "/about" });
+export const meta = () =>
+  pageMeta({ title: "About", description, path: "/about", jsonLd: profilePageJsonLd("/about") });
 
 export default function About() {
   return (

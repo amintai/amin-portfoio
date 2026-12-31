@@ -1,4 +1,5 @@
 import type { MetaDescriptor } from "react-router";
+import { skills } from "../content/experience";
 import { profile, SITE_URL } from "../content/profile";
 
 type Page = {
@@ -8,6 +9,27 @@ type Page = {
   type?: "website" | "article";
   jsonLd?: Record<string, unknown>;
 };
+
+/** Tells search engines and AI readers that a page is about Amin, with the same facts each time. */
+export function profilePageJsonLd(path: string) {
+  const [locality, region] = profile.location.split(", ");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: new URL(path, SITE_URL).href,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: profile.name,
+      url: SITE_URL,
+      jobTitle: profile.title,
+      worksFor: { "@type": "Organization", name: profile.employer },
+      address: { "@type": "PostalAddress", addressLocality: locality, addressRegion: region, addressCountry: "IN" },
+      knowsAbout: skills.flatMap(({ items }) => items.split(/, |\. /)),
+      sameAs: profile.links.map(({ href }) => href),
+    },
+  };
+}
 
 /** Everything a page needs in its head: title, description, canonical address and sharing tags. */
 export function pageMeta({ title, description, path, type = "website", jsonLd }: Page): MetaDescriptor[] {

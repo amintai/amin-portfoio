@@ -63,15 +63,39 @@ test("the main pages are all built", () => {
   );
 });
 
-test("the home page describes Amin as structured data", () => {
-  const json = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(readPage("/"))?.[1];
+test.each(["/", "/about"])("%s describes Amin as structured data", (path) => {
+  const json = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(readPage(path))?.[1];
   expect(JSON.parse(json ?? "{}")).toMatchObject({
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.title,
-    worksFor: { "@type": "Organization", name: profile.employer },
-    sameAs: profile.links.map(({ href }) => href),
+    "@type": "ProfilePage",
+    url: new URL(path, SITE_URL).href,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: profile.name,
+      jobTitle: profile.title,
+      worksFor: { "@type": "Organization", name: profile.employer },
+      address: { "@type": "PostalAddress", addressLocality: "Vadodara", addressRegion: "Gujarat", addressCountry: "IN" },
+      knowsAbout: expect.arrayContaining(["System design", "React", "Node.js"]),
+      sameAs: profile.links.map(({ href }) => href),
+    },
   });
+});
+
+test("robots.txt blocks no crawler", () => {
+  expect(read("robots.txt")).not.toMatch(/^Disallow:[ \t]*\S/m);
+});
+
+test("llms.txt states the facts and links only real pages", () => {
+  const text = read("llms.txt");
+  for (const fact of [profile.name, profile.title, profile.employer, profile.location, profile.email]) {
+    expect(text).toContain(fact);
+  }
+  const paths = [...text.matchAll(/\]\((https?:[^)]+)\)/g)]
+    .map((match) => new URL(match[1]))
+    .filter((url) => url.origin === SITE_URL)
+    .map((url) => url.pathname);
+  expect(paths).toContain("/work-with-me");
+  expect(publicPaths()).toEqual(expect.arrayContaining(paths));
 });
 
 test("the sharing image is a 1200 by 630 PNG", () => {
