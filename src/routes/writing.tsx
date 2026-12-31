@@ -25,6 +25,7 @@ export default function Writing({ loaderData }: Route.ComponentProps) {
           title: item.title,
           href: item.href,
           summary: item.summary,
+          cover: item.cover,
           meta: [writingMeta(item)],
         }))}
       />

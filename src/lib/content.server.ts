@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { marked } from "marked";
+import { Marked } from "marked";
 import { parse } from "yaml";
+
+export type EntrySection = { id: string; title: string };
 
 export type Entry = {
   slug: string;
@@ -10,18 +12,43 @@ export type Entry = {
   date: string | null;
   status: string | null;
   role: string | null;
+  /** The name of a picture in components/covers.tsx. */
+  cover: string | null;
   draft: boolean;
   html: string;
+  /** The main headings, for the "On this page" links. */
+  sections: EntrySection[];
 };
 
 const required = ["title", "summary"];
-const optionalText = ["date", "status", "role"];
+const optionalText = ["date", "status", "role", "cover"];
 
 /** Checks the calendar too: JavaScript would quietly turn 2026-02-30 into 2 March. */
 function isRealDate(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+/** Renders Markdown and gives every main heading an id that can be linked to. */
+function renderBody(source: string) {
+  const sections: EntrySection[] = [];
+  const markdown = new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        const inner = this.parser.parseInline(tokens);
+        if (depth !== 2) return `<h${depth}>${inner}</h${depth}>\n`;
+        const title = this.parser.parseInline(tokens, this.parser.textRenderer);
+        const words = title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+        const base = `section-${words || sections.length + 1}`;
+        let id = base;
+        for (let n = 2; sections.some((section) => section.id === id); n++) id = `${base}-${n}`;
+        sections.push({ id, title });
+        return `<h2 id="${id}">${inner}</h2>\n`;
+      },
+    },
+  });
+  return { html: markdown.parse(source, { async: false }), sections };
 }
 
 /** Turns one Markdown file into an entry. Throws an error naming the file and field when it is invalid. */
@@ -61,8 +88,9 @@ export function parseEntry(slug: string, source: string): Entry {
     date,
     status: text("status"),
     role: text("role"),
+    cover: text("cover"),
     draft: fields.draft === true,
-    html: marked.parse(match[2], { async: false }),
+    ...renderBody(match[2]),
   };
 }
 

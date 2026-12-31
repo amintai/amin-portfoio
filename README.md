@@ -45,7 +45,11 @@ draft: true
 Text in Markdown.
 ```
 
-`title` and `summary` are required. `date`, `status`, `role` and `draft` are optional. Drafts are left out of the site entirely; delete the `draft` line to publish. A missing or misspelled field stops the build and names the file.
+`title` and `summary` are required. `date`, `status`, `role`, `cover` and `draft` are optional. Drafts are left out of the site entirely; delete the `draft` line to publish. A missing or misspelled field stops the build and names the file.
+
+`cover` names a picture. Drawings and screenshots are listed in `src/components/covers.tsx`, and screenshots go in `public/images` at 1080 by 720 pixels. Articles and lab items need one too. A name that does not exist stops the build.
+
+The look is described in `DESIGN.md`.
 
 ## Credits
 
