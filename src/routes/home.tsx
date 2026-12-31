@@ -6,9 +6,9 @@ import { PageLink } from "../components/PageLink";
 import { Section } from "../components/Section";
 import { articles } from "../content/articles";
 import { labItems } from "../content/lab";
-import { profile, SITE_URL } from "../content/profile";
+import { profile } from "../content/profile";
 import { readEntries } from "../lib/content.server";
-import { pageMeta } from "../lib/meta";
+import { pageMeta, profilePageJsonLd } from "../lib/meta";
 import { mergeWriting, writingMeta } from "../lib/writing";
 
 const labPicks = ["ReviewAI", "React CopyX", "Micro-frontend federation with Vite"];
@@ -45,15 +45,7 @@ export const meta = () =>
     title: "Home",
     description: `${profile.title} at ${profile.employer}. ${profile.summary}`,
     path: "/",
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: profile.name,
-      url: SITE_URL,
-      jobTitle: profile.title,
-      worksFor: { "@type": "Organization", name: profile.employer },
-      sameAs: profile.links.map(({ href }) => href),
-    },
+    jsonLd: profilePageJsonLd("/"),
   });
 
 export default function Home({ loaderData }: Route.ComponentProps) {
@@ -151,6 +143,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <a className="contact-email" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
+        <p>
+          Thinking about working with me? <PageLink to="/work-with-me">Work with me</PageLink>
+        </p>
       </Section>
     </>
   );

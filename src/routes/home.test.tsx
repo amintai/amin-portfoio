@@ -63,3 +63,16 @@ test("says what each job was, not only its title", async () => {
     expect(within(section("Experience")).getByText(description)).toBeInTheDocument();
   }
 });
+
+test("the contact section links to the work-with-me page", async () => {
+  render(<Stub />);
+  await screen.findByRole("heading", { level: 1 });
+  expect(within(section("Contact")).getByRole("link", { name: /work with me/i }))
+    .toHaveAttribute("href", "/work-with-me");
+});
+
+test("the contact section does not suggest availability that is not confirmed", async () => {
+  render(<Stub />);
+  await screen.findByRole("heading", { level: 1 });
+  expect(section("Contact")).not.toHaveTextContent(/role or a project/i);
+});

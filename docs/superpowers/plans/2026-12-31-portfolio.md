@@ -271,3 +271,112 @@ Branch `redesign/6-validation`.
 - [ ] **Step 6:** Run Lighthouse on `/` and one case study. Target 95 or higher in each category; report the real scores either way.
 - [ ] **Step 7:** Search the built files for the phone number, "50%", client names and "soumyajit". Expected: none, unless Amin has approved the item.
 - [ ] **Step 8:** Commit: `feat: finish metadata and validation`. Give Amin the results and the remaining open items, and ask before any push or deploy.
+
+---
+
+## Search visibility (added after Tasks 1–10 were merged)
+
+**Spec:** `docs/superpowers/specs/2026-12-31-search-visibility-design.md`. Read it with the main spec.
+
+**Constraints:** Branch `redesign/8-search` from the current `master`. Hiring wording is "open to ...", never "looking for a job". No invented skills or availability. No `FAQPage` data. The Global Constraints above still apply, except their branch names.
+
+**Review Focus**
+
+1. Kinds of work or remote preference still unconfirmed: the question is absent, with no empty heading or list (Task 11).
+2. A visitor on a 360px phone: the seventh header link wraps without sideways scrolling (Task 11).
+3. A draft note: absent from `llms.txt` (Task 12, covered by the existing drafts test).
+4. A later `robots.txt` edit that blocks a crawler: the build test fails (Task 12).
+5. An AI reader opening one page only: each answer makes sense on its own (Task 11).
+
+### Task 11: Work with me
+
+**Files:** Create `src/content/answers.ts`, `src/routes/work-with-me.tsx`, `src/routes/work-with-me.test.tsx`. Modify `src/content/{profile,nav}.ts`, `src/routes.ts`, `src/routes/home.tsx`, `src/routes/home.test.tsx`, `publicPaths()` in `src/lib/content.server.ts`, `tests/build.test.ts`, `PRODUCT.md` (page list)
+
+**Consumes:** `profile`, `skills` (`content/experience.ts`, `{ area, items }[]`), `labItems`, `shorterWork`, `pageMeta`
+
+**Produces:**
+
+```ts
+// profile.ts, two new fields
+workTypes: string[];            // [] until Amin confirms
+workPreference: string | null;  // a sentence on remote, hybrid or relocation; null until confirmed
+// answers.ts
+export function answers(p: typeof profile): { question: string; answer: string }[];
+```
+
+- [ ] **Step 1:** Write the failing tests:
+
+```tsx
+test("leaves out questions with no confirmed answer", () => {
+  const q = answers({ ...profile, workTypes: [], workPreference: null }).map((a) => a.question);
+  expect(q).not.toContain("What kind of work are you open to?");
+  expect(q).toContain("Where are you based?");
+});
+test("answers confirmed questions", () => {
+  const all = answers({ ...profile, workTypes: ["consulting"], workPreference: "Open to remote work." });
+  const q = all.map((a) => a.question);
+  expect(q).toContain("What kind of work are you open to?");
+  expect(q).toContain("Where are you based, and do you work remotely?");
+});
+// render /work-with-me with createRoutesStub
+test("shows title, location, skills, email and profile links", ...);      // every value from `profile` and `skills`
+test("shows each answer as an h2 followed by visible text", ...);         // one per answers(profile) item
+test("never says looking for a job", () => expect(document.body.textContent).not.toMatch(/looking for a job/i));
+// home.test.tsx
+test("the contact section links to /work-with-me", ...);
+```
+
+- [ ] **Step 2:** Run `yarn test src/routes/work-with-me.test.tsx`. Expected: FAIL, module not found.
+- [ ] **Step 3:** Implement. Title "Work with me". The questions, in order: "What do you do?", "What have you built?", "Which technologies do you use?", "Where are you based, and do you work remotely?" ("Where are you based?" while `workPreference` is `null`), "What kind of work are you open to?" (omitted while `workTypes` is empty), "How do I contact you?". Each answer reads on its own, is in first person and is built from content values; the first names Amin and the title. Follow the page-head and prose markup of `routes/about.tsx`. Add the nav entry after "Resume", the path to `publicPaths()`, the path to the "main pages are all built" test, and the link in the home Contact section.
+- [ ] **Step 4:** Run `yarn verify && yarn build && yarn test:build && yarn test:links`. Expected: PASS.
+- [ ] **Step 5:** Run `yarn preview` and check `/work-with-me` and the header at 360, 768 and 1280px.
+- [ ] **Step 6:** Show Amin the page text, then commit: `feat: add work-with-me page`.
+
+### Task 12: Structured data, AI readers and registration
+
+**Files:** Create `src/routes/llms.ts`. Modify `src/lib/{meta.ts,meta.test.ts}`, `src/routes/{home,about}.tsx`, `src/routes.ts`, `react-router.config.ts`, `tests/build.test.ts`
+
+**Consumes:** `profile`, `skills`, `publicPaths()`, `/work-with-me` (Task 11)
+
+**Produces:** `profilePageJsonLd(path: string): Record<string, unknown>` in `meta.ts`, passed to `pageMeta` as `jsonLd`
+
+- [ ] **Step 1:** In `tests/build.test.ts`, replace "the home page describes Amin as structured data" and add the rest:
+
+```ts
+test.each(["/", "/about"])("%s describes Amin as structured data", (path) => {
+  const json = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(readPage(path))?.[1];
+  expect(JSON.parse(json ?? "{}")).toMatchObject({
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: profile.name,
+      jobTitle: profile.title,
+      worksFor: { "@type": "Organization", name: profile.employer },
+      address: { "@type": "PostalAddress", addressLocality: "Vadodara", addressRegion: "Gujarat", addressCountry: "IN" },
+      knowsAbout: expect.arrayContaining(["System design", "React", "Node.js"]),
+      sameAs: profile.links.map(({ href }) => href),
+    },
+  });
+});
+test("robots.txt blocks no crawler", () => {
+  expect(read("robots.txt")).not.toMatch(/^Disallow:[ \t]*\S/m);
+});
+test("llms.txt states the facts and links only real pages", () => {
+  const text = read("llms.txt");
+  for (const fact of [profile.name, profile.title, profile.employer, profile.location, profile.email]) {
+    expect(text).toContain(fact);
+  }
+  const paths = [...text.matchAll(/\]\((https?:[^)]+)\)/g)]
+    .map((m) => new URL(m[1]))
+    .filter((url) => url.origin === SITE_URL)
+    .map((url) => url.pathname);
+  expect(paths).toContain("/work-with-me");
+  expect(publicPaths()).toEqual(expect.arrayContaining(paths));
+});
+```
+
+- [ ] **Step 2:** Run `yarn build && yarn test:build`. Expected: FAIL on structured data and `llms.txt`.
+- [ ] **Step 3:** Implement. `knowsAbout` is `skills.flatMap(({ items }) => items.split(/, |\. /))`. `llms.txt` is a resource route like `sitemap.ts`, added to the pre-render list and left out of `publicPaths()`: `# <name>`, the summary, title, employer, location and email, then "Work", "Writing", "Lab" and "Work with me" link lists with absolute URLs, all from content. Update `meta.test.ts` for the new function.
+- [ ] **Step 4:** Run `yarn verify && yarn build && yarn test:build`. Expected: PASS. Commit: `feat: describe the site to search engines and AI readers`.
+- [ ] **Step 5:** Give Amin this list to do once the site is live on its final domain: verify it in Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml`; add the site link to LinkedIn, GitHub, X and Medium from `docs/brand/profile-copy.md`. If the domain is not `SITE_URL`, change `SITE_URL` and `public/robots.txt` first.

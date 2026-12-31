@@ -5,4 +5,5 @@ export const nav: { label: string; to: string }[] = [
   { label: "Lab", to: "/lab" },
   { label: "About", to: "/about" },
   { label: "Resume", to: "/resume" },
+  { label: "Work with me", to: "/work-with-me" },
 ];

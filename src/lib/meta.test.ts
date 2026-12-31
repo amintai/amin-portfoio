@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { SITE_URL } from "../content/profile";
-import { pageMeta } from "./meta";
+import { pageMeta, profilePageJsonLd } from "./meta";
 
 const tags = pageMeta({ title: "Work", description: "What I do", path: "/work" });
 
@@ -26,4 +26,11 @@ test("structured data is included only when given", () => {
   expect(JSON.stringify(tags)).not.toContain("ld+json");
   expect(pageMeta({ title: "A", description: "b", path: "/a", jsonLd: { "@type": "Person" } }))
     .toContainEqual({ "script:ld+json": { "@type": "Person" } });
+});
+
+test("profile pages on different addresses describe the same person", () => {
+  const home = profilePageJsonLd("/");
+  const about = profilePageJsonLd("/about");
+  expect(about.url).toBe(`${SITE_URL}/about`);
+  expect(about.mainEntity).toEqual(home.mainEntity);
 });
