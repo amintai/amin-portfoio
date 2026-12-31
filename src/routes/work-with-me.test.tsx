@@ -53,3 +53,15 @@ test("names each earlier product as a thing you can build", () => {
   const built = answers(profile).find((a) => a.question === "What have you built?")?.answer;
   expect(built).toContain("a pharmaceutical e-commerce storefront");
 });
+
+test("every answer says whose it is", () => {
+  for (const { question, answer } of answers(profile)) {
+    expect(answer, question).toMatch(/\b(I|I'm|my)\b|Amin/);
+  }
+});
+
+test("Java and Spring Boot are only claimed for architecture and team delivery", () => {
+  const all = answers(profile).map((a) => a.answer).join(" ");
+  expect(all).toContain("Java and Spring Boot for architecture and team delivery");
+  expect(all.match(/Spring Boot/g)).toHaveLength(1);
+});

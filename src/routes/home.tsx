@@ -144,7 +144,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {profile.email}
         </a>
         <p>
-          Considering me for a role or a project? <PageLink to="/work-with-me">Work with me</PageLink>
+          Thinking about working with me? <PageLink to="/work-with-me">Work with me</PageLink>
         </p>
       </Section>
     </>

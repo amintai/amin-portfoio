@@ -874,7 +874,7 @@ a:hover > .arrow-left {
   }
 
   .header ul {
-    gap: 2.1rem;
+    gap: 0 1.6rem;
   }
 
   .header li a {

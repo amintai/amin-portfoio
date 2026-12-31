@@ -81,8 +81,16 @@ test.each(["/", "/about"])("%s describes Amin as structured data", (path) => {
   });
 });
 
+// Directive names are case-insensitive, and crawlers accept leading spaces.
+const blocks = (robots: string) => /^[ \t]*disallow[ \t]*:[ \t]*[^\s#]/im.test(robots);
+
+test.each(["Disallow: /", "disallow: /", "  Disallow : /private"])("the crawler check catches %j", (rule) => {
+  expect(blocks(`User-agent: *\n${rule}\n`)).toBe(true);
+});
+
 test("robots.txt blocks no crawler", () => {
-  expect(read("robots.txt")).not.toMatch(/^Disallow:[ \t]*\S/m);
+  expect(blocks("User-agent: *\nDisallow:\n# Disallow: /\n")).toBe(false);
+  expect(blocks(read("robots.txt"))).toBe(false);
 });
 
 test("llms.txt states the facts and links only real pages", () => {

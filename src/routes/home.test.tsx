@@ -70,3 +70,9 @@ test("the contact section links to the work-with-me page", async () => {
   expect(within(section("Contact")).getByRole("link", { name: /work with me/i }))
     .toHaveAttribute("href", "/work-with-me");
 });
+
+test("the contact section does not suggest availability that is not confirmed", async () => {
+  render(<Stub />);
+  await screen.findByRole("heading", { level: 1 });
+  expect(section("Contact")).not.toHaveTextContent(/role or a project/i);
+});

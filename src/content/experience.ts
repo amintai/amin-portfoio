@@ -73,9 +73,9 @@ export const skills: { area: string; items: string }[] = [
     area: "Architecture and engineering",
     items: "System design, API design, asynchronous processing, observability, performance, CI/CD, technical leadership",
   },
-  { area: "Languages", items: "TypeScript, JavaScript, SQL, HTML and CSS. Java for architecture and team delivery" },
+  { area: "Languages", items: "TypeScript, JavaScript, SQL, HTML and CSS. Java and Spring Boot for architecture and team delivery" },
   { area: "Frontend", items: "React, Next.js, Angular, React Native, Redux, Tailwind CSS" },
-  { area: "Backend and data", items: "Node.js, Express, Spring Boot, PostgreSQL, PostGIS, MySQL, MongoDB, Redis, Supabase" },
+  { area: "Backend and data", items: "Node.js, Express, PostgreSQL, PostGIS, MySQL, MongoDB, Redis, Supabase" },
   { area: "Cloud and delivery", items: "Google Cloud, AWS, Cloud Run, Cloud Tasks, Docker, Terraform, GitHub Actions" },
 ];
 

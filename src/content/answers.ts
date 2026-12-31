@@ -24,7 +24,7 @@ export function answers(p: typeof profile): { question: string; answer: string }
     },
     {
       question: "Which technologies do you use?",
-      answer: skills.map(({ area, items }) => `${area}: ${items}.`).join(" "),
+      answer: [`I'm ${p.name}, and this is what I work with.`, ...skills.map(({ area, items }) => `${area}: ${items}.`)].join(" "),
     },
     {
       question: p.workPreference ? "Where are you based, and do you work remotely?" : "Where are you based?",
