@@ -1,3 +1,4 @@
+import type { Lesson } from "../content/lab";
 import type { Link as ExternalLink } from "../content/profile";
 import { Arrow } from "./Arrow";
 import { Cover } from "./Cover";
@@ -10,6 +11,7 @@ export type ListItem = {
   href?: string;
   meta?: string[];
   links?: ExternalLink[];
+  lesson?: Lesson;
   /** The name of a picture in covers.tsx. */
   cover?: string;
 };
@@ -27,7 +29,7 @@ export function EntryList({ items, level, layout = "rows" }: Props) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <ul className={layout === "cards" ? `cards cards-${items.length}` : "entries"}>
-      {items.map(({ title, summary, href, cover, meta = [], links = [] }) => (
+      {items.map(({ title, summary, href, cover, meta = [], links = [], lesson }) => (
         <li
           className={[layout === "cards" ? "card" : "row", cover && "has-cover", href && "row-link"].filter(Boolean).join(" ")}
           key={href ?? title}
@@ -52,6 +54,16 @@ export function EntryList({ items, level, layout = "rows" }: Props) {
           {(summary || links.length > 0) && (
             <div className="row-text">
               {summary && <p>{summary}</p>}
+              {lesson && (
+                <div className="lesson">
+                  <p>
+                    <strong>The problem:</strong> {lesson.problem}
+                  </p>
+                  <p>
+                    <strong>What I did:</strong> {lesson.change}
+                  </p>
+                </div>
+              )}
               {links.length > 0 && (
                 <div className="links">
                   {links.map(({ label, href: to }) => {

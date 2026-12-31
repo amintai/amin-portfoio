@@ -457,6 +457,16 @@ a:hover > .arrow-left {
   margin-top: 4.5rem;
 }
 
+.lesson {
+  margin-top: 0.9rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+}
+
+.lesson p + p {
+  margin-top: 0.5rem;
+}
+
 .section-intro {
   margin-bottom: 0.75rem;
 }

@@ -111,18 +111,19 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       <Section title="Products I've built on my own" more={{ to: "/lab", label: "Everything in the lab" }}>
         <p className="section-intro">
-          One is live. The other two were never polished for production, but I learned a lot by
-          building them.
+          One is live, and the other two were never polished for production. Each one taught me
+          something.
         </p>
         <EntryList
           level={3}
           items={labItems
             .filter(({ name }) => products.includes(name))
-            .map(({ name, status, summary, links, cover }) => ({
+            .map(({ name, status, summary, links, cover, lesson }) => ({
               title: name,
               cover,
               summary,
               links,
+              lesson,
               meta: [status],
             }))}
         />

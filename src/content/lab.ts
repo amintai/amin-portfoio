@@ -8,7 +8,17 @@ export type LabStatus =
   | "Contribution"
   | "Archived";
 
-export type LabItem = { name: string; status: LabStatus; summary: string; links: Link[]; cover: string };
+/** A real problem met while building it, and what was done about it. */
+export type Lesson = { problem: string; change: string };
+
+export type LabItem = {
+  name: string;
+  status: LabStatus;
+  summary: string;
+  lesson?: Lesson;
+  links: Link[];
+  cover: string;
+};
 
 export const labItems: LabItem[] = [
   {
@@ -17,6 +27,11 @@ export const labItems: LabItem[] = [
     status: "Active",
     summary:
       "Compares signals from Amazon reviews, Reddit and YouTube to help people decide whether to buy something. I design, build and run it on my own.",
+    lesson: {
+      problem:
+        "The AI could sound sure about very little. A product with five reviews could come back with a confidence of 85 out of 100.",
+      change: "Code now sets a ceiling. Five Amazon reviews alone can't score above 60, whatever the AI says.",
+    },
     links: [
       { label: "reviewai.pro", href: "https://reviewai.pro/" },
       { label: "How it decides", href: "/lab/reviewai" },
@@ -28,6 +43,12 @@ export const labItems: LabItem[] = [
     status: "Experiment",
     summary:
       "Tracks subscriptions: what each one costs, when it renews and where the money goes. Built with Next.js and Supabase on an open-source starter. A prototype, never polished for production.",
+    lesson: {
+      problem:
+        "I started with only rupees and dollars, at one fixed rate, and that assumption spread across the dashboard.",
+      change:
+        "I moved currencies into one place and let people choose their own. Now I'd treat currency as part of every price from the start.",
+    },
     links: [{ label: "Demo", href: "https://subsavvy.vercel.app/" }],
   },
   {
@@ -71,8 +92,13 @@ export const labItems: LabItem[] = [
     status: "Experiment",
     summary:
       "Assembles short videos from generated scripts, voiceovers and captions, with a credit model. A prototype, never polished for production.",
+    lesson: {
+      problem:
+        "One video needs a script, a voice, captions and images from different services, and any of them can fail part-way.",
+      change:
+        "Credits are taken at the end, not at the start. Next time I'd run the steps in a background queue, so closing the tab doesn't lose the work.",
+    },
     links: [
-      { label: "Demo", href: "https://short-video-generator-ai-ebon.vercel.app/" },
       { label: "Source", href: "https://github.com/amintai/short-video-generator-ai" },
     ],
   },

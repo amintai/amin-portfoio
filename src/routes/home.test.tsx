@@ -105,4 +105,6 @@ test("is honest about which products are finished", async () => {
     "AI video generation",
   ]);
   expect(products.getAllByText(/never polished for production/)).toHaveLength(3);
+  expect(products.getAllByText("The problem:")).toHaveLength(3);
+  expect(products.getAllByText("What I did:")).toHaveLength(3);
 });
