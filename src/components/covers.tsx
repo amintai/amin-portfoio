@@ -40,6 +40,22 @@ export const drawings: Record<string, ReactNode> = {
       <circle className="c-dot c-warm" cx="146" cy="152" r="7" />
     </>
   ),
+  // Yesterday's report, with today's on its way.
+  "old-report": (
+    <>
+      <path className="c-dash" d="M128 100h44" />
+      {card(30, 40, 98, 120)}
+      {bar(46, 58, 48)}
+      {[34, 50, 26].map((height, i) => (
+        <rect className="c-bar" key={i} x={46 + i * 24} y={144 - height} width="16" height={height} rx="3" />
+      ))}
+      {card(172, 40, 98, 120)}
+      {bar(188, 58, 48, "c-blue")}
+      {[46, 38, 62].map((height, i) => (
+        <rect className="c-fill" key={i} x={188 + i * 24} y={144 - height} width="16" height={height} rx="3" />
+      ))}
+    </>
+  ),
   // A document has to pass a check before it moves on.
   approval: (
     <>

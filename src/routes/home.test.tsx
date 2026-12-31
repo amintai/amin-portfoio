@@ -92,7 +92,9 @@ test("is honest about which products are finished", async () => {
     "SubSavvy",
     "AI video generation",
   ]);
-  expect(products.getAllByText(/never polished for production/)).toHaveLength(3);
-  expect(products.getAllByText("The problem:")).toHaveLength(3);
-  expect(products.getAllByText("What I did:")).toHaveLength(3);
+  expect(products.getByText(/never polished for production/)).toBeInTheDocument();
+  expect(products.getAllByText("Experiment")).toHaveLength(2);
+  // Only the live product tells its story here. The rest is in the lab.
+  expect(products.getAllByText("The problem:")).toHaveLength(1);
+  expect(products.getByRole("link", { name: "the lab" })).toHaveAttribute("href", "/lab");
 });
