@@ -1,6 +1,6 @@
 // @vitest-environment node
 // Checks the built site in build/client. Run `yarn build` first, then `yarn test:build`.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import { SITE_URL } from "../src/content/profile";
@@ -45,4 +45,20 @@ test("old links redirect permanently", () => {
     { source: "/project", destination: "/work", permanent: true },
     { source: "/blogs", destination: "/writing", permanent: true },
   ]);
+});
+
+test("drafts appear nowhere in the built site", () => {
+  const files = readdirSync("build/client", { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
+  expect(files.length).toBeGreaterThan(10);
+  for (const file of files) {
+    const path = join(file.parentPath, file.name);
+    expect(path).not.toContain("example-note");
+    expect(readFileSync(path, "latin1").includes("Example note"), path).toBe(false);
+  }
+});
+
+test("the main pages are all built", () => {
+  expect(publicPaths()).toEqual(
+    expect.arrayContaining(["/", "/work", "/writing", "/lab"])
+  );
 });

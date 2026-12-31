@@ -81,6 +81,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             meta: [writingMeta(item)],
           }))}
         />
+        <p>
+          <Link to="/writing">All writing</Link>
+        </p>
       </Section>
 
       <Section title="From the lab">
@@ -95,6 +98,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               meta: [status],
             }))}
         />
+        <p>
+          <Link to="/lab">Everything in the lab</Link>
+        </p>
       </Section>
 
       <Section title="Journey">

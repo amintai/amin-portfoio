@@ -74,5 +74,12 @@ export function readEntries(
 
 /** Every page that is built and listed in the sitemap. */
 export function publicPaths(): string[] {
-  return ["/", "/work", ...readEntries("work").map(({ slug }) => `/work/${slug}`)];
+  return [
+    "/",
+    "/work",
+    ...readEntries("work").map(({ slug }) => `/work/${slug}`),
+    "/writing",
+    ...readEntries("writing").map(({ slug }) => `/writing/${slug}`),
+    "/lab",
+  ];
 }
