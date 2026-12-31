@@ -1,4 +1,4 @@
-/** The only place the site's address appears. Change it here when the main domain is chosen. */
+/** The site's address. If it changes, update public/robots.txt as well. */
 export const SITE_URL = "https://amin-portfoio.vercel.app";
 
 export type Link = { label: string; href: string };
@@ -12,7 +12,7 @@ export const profile: {
   summary: string;
   email: string;
   links: Link[];
-  /** Path of the public PDF in /public, or null until a public version is approved. */
+  /** Path of the public PDF in /public, or null to offer it by email instead. */
   resumePdf: string | null;
 } = {
   name: "Amin Tai",
@@ -29,5 +29,5 @@ export const profile: {
     { label: "X", href: "https://x.com/aminnnn_09" },
     { label: "Medium", href: "https://amintai.medium.com/" },
   ],
-  resumePdf: null,
+  resumePdf: "/amin-tai-resume.pdf",
 };
