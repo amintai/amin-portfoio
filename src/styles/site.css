@@ -587,6 +587,19 @@ a:hover > .arrow-left {
   margin: 0;
 }
 
+.tech {
+  white-space: nowrap;
+}
+
+.tech svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: -0.125em;
+  color: var(--muted);
+}
+
 .skills .row {
   padding: 1.1rem 0;
 }
