@@ -47,6 +47,33 @@ test("old links redirect permanently", () => {
   ]);
 });
 
+test("addresses ending in a slash redirect to the plain address", () => {
+  expect(vercel.trailingSlash).toBe(false);
+});
+
+// A PNG stores its width and height as 32-bit numbers at bytes 16 and 20.
+const pngSize = (file: string) => {
+  const png = readFileSync(join("build/client", file));
+  return `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+};
+
+test("every page links to the tab and home-screen icons", () => {
+  for (const html of [...publicPaths().map(readPage), read("404.html")]) {
+    expect(html).toContain('href="/favicon.svg"');
+    expect(html).toContain('href="/favicon.png"');
+    expect(html).toContain('href="/apple-touch-icon.png"');
+  }
+  expect(read("favicon.svg")).toContain("<svg");
+  expect(pngSize("favicon.png")).toBe("48x48");
+  expect(pngSize("apple-touch-icon.png")).toBe("180x180");
+});
+
+test("the manifest icons exist at the sizes it gives", () => {
+  const { icons } = JSON.parse(read("manifest.json")) as { icons: { src: string; sizes: string }[] };
+  expect(icons.map((icon) => icon.sizes)).toEqual(["192x192", "512x512"]);
+  for (const icon of icons) expect(pngSize(icon.src)).toBe(icon.sizes);
+});
+
 test("drafts appear nowhere in the built site", () => {
   const files = readdirSync("build/client", { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
   expect(files.length).toBeGreaterThan(10);

@@ -13,6 +13,8 @@ const types = {
   ".xml": "application/xml",
   ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".pdf": "application/pdf",
 };
@@ -26,11 +28,15 @@ function findFile(pathname) {
 }
 
 export function createPreview() {
-  const { redirects } = JSON.parse(readFileSync("vercel.json", "utf8"));
+  const { redirects, trailingSlash } = JSON.parse(readFileSync("vercel.json", "utf8"));
   return createServer((req, res) => {
     let pathname;
     try {
-      pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const address = new URL(req.url, "http://localhost").pathname;
+      if (trailingSlash === false && address !== "/" && address.endsWith("/")) {
+        return res.writeHead(308, { Location: address.slice(0, -1) }).end();
+      }
+      pathname = decodeURIComponent(address);
     } catch {
       pathname = "/404";
     }
