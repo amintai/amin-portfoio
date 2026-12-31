@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "yarn build",
   "outputDirectory": "build/client",
+  "trailingSlash": false,
   "redirects": [
     { "source": "/project", "destination": "/work", "permanent": true },
     { "source": "/blogs", "destination": "/writing", "permanent": true }

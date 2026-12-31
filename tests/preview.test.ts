@@ -30,6 +30,35 @@ test("redirects old addresses", async () => {
   expect(res.headers.get("location")).toBe("/work");
 });
 
+test.each([
+  ["/work/", "/work"],
+  ["/project/", "/project"],
+  ["/blogs/", "/blogs"],
+])("redirects %s to the address without the slash", async (path, target) => {
+  const res = await get(path);
+  expect(res.status).toBe(308);
+  expect(res.headers.get("location")).toBe(target);
+});
+
+test("an old link ending in a slash reaches its new page", async () => {
+  const res = await fetch(`${base}/project/`);
+  expect(res.status).toBe(200);
+  expect(new URL(res.url).pathname).toBe("/work");
+});
+
+test("the home page is not redirected", async () => {
+  expect((await get("/")).status).toBe(200);
+});
+
+test.each([
+  ["/favicon.svg", "image/svg+xml"],
+  ["/images/reviewai.webp", "image/webp"],
+])("serves %s as %s", async (path, type) => {
+  const res = await get(path);
+  expect(res.status).toBe(200);
+  expect(res.headers.get("content-type")).toBe(type);
+});
+
 test("does not serve files outside the site", async () => {
   expect((await get("/..%2f..%2fpackage.json")).status).toBe(404);
 });
