@@ -1,7 +1,10 @@
 {
   "short_name": "Amin Tai",
   "name": "Amin Tai, Principal Software Engineer",
-  "icons": [{ "src": "favicon.png", "sizes": "24x24", "type": "image/png" }],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
   "start_url": "/",
   "display": "browser",
   "theme_color": "#ffffff",
