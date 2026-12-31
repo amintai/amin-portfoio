@@ -1,1 +1,4 @@
-export const nav: { label: string; to: string }[] = [{ label: "Home", to: "/" }];
+export const nav: { label: string; to: string }[] = [
+  { label: "Home", to: "/" },
+  { label: "Work", to: "/work" },
+];

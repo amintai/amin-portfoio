@@ -25,10 +25,13 @@ It is a greenfield product, so the work began with defining the architecture of 
 **A queue between asking and computing.** Requests for an assessment are recorded and queued, then processed in the background:
 
 ```text
-request → recorded → queued → processing → complete
-                       ↑           │
-                       └── retry ──┤
-                                   └→ failed
+request
+   ↓
+queued ←─────┐
+   ↓         │ retry
+processing ──┤
+   ↓         ↓
+complete   failed
 ```
 
 The design puts limits on that flow and plans for work that fails:
@@ -43,7 +46,7 @@ The stack is Next.js and React, Java with Spring Boot, PostgreSQL with PostGIS, 
 
 ## My contribution
 
-I guide the architecture and technology choices, and led the consolidation of assessment workloads into the queue-driven design above. I also coordinate technical direction across frontend, backend, AI and cloud. The Java and Spring Boot work is architecture and team delivery on my part, not a claim that I wrote all of it.
+I guide the architecture and technology choices, and led the consolidation of assessment workloads into the queue-driven design above. I also coordinate technical direction across frontend, backend, AI and cloud. On the Java and Spring Boot side, my part is architecture and team delivery.
 
 ## Status
 

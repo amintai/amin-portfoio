@@ -26,9 +26,13 @@ The work was to modernize it and make it more reliable.
 **Move slow work to the background.** Expensive synchronous operations, including email processing, moved out of the request:
 
 ```text
-before   request → do the slow work → respond
-after    request → queue the work → respond
-                        └→ background worker → record the result
+before
+  request → slow work → respond
+
+after
+  request → queue it → respond
+               ↓
+         background worker
 ```
 
 **Make problems visible.** Background work can fail quietly, so better monitoring and observability went along with it. Deployments were automated too.
