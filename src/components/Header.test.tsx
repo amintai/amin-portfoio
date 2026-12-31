@@ -13,7 +13,7 @@ const marked = () =>
 test.each([
   ["/", ["Home"]],
   ["/work", ["Work"]],
-  ["/work/environmental-intelligence", ["Work"]],
+  ["/work/geospatial-processing", ["Work"]],
   ["/nowhere", []],
 ])("at %s the menu marks %j", (path, expected) => {
   render(<Stub initialEntries={[path]} />);

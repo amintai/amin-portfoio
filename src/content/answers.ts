@@ -20,7 +20,7 @@ export function answers(p: typeof profile): { question: string; answer: string }
     },
     {
       question: "What have you built?",
-      answer: `At ${p.employer} I've worked on environmental and regulatory intelligence platforms, ${list.format(earlier)}. On my own I build ${list.format(own.map(({ name }) => name))}.`,
+      answer: `At ${p.employer} I've worked on a geospatial product for environmental assessments, a regulatory workflow product, ${list.format(earlier)}. On my own I build ${list.format(own.map(({ name }) => name))}.`,
     },
     {
       question: "Which technologies do you use?",

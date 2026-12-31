@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { beforeEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { shorterWork } from "../content/shorter-work";
 import { readEntries } from "../lib/content.server";
 import Work, { loader as workLoader } from "./work";
@@ -11,30 +11,25 @@ const Stub = createRoutesStub([
   { path: "/work/:slug", Component: WorkEntry as never, loader: entryLoader as never },
 ]);
 
-// These cover the case study pages whether or not the current ones are published.
-vi.stubEnv("SHOW_DRAFTS", "1");
-beforeEach(() => void vi.stubEnv("SHOW_DRAFTS", "1"));
+vi.mock("../lib/content.server", async (original) => {
+  const real = await original<typeof import("../lib/content.server")>();
+  return { ...real, readEntries: vi.fn(real.readEntries) };
+});
+afterEach(() => void vi.mocked(readEntries).mockReset());
 
 test("with no published case study, work still lists the rest and promises no case studies", async () => {
-  vi.stubEnv("SHOW_DRAFTS", "");
+  vi.mocked(readEntries).mockReturnValue([]);
   render(<Stub initialEntries={["/work"]} />);
   expect(await screen.findAllByRole("listitem")).toHaveLength(shorterWork.length);
   expect(screen.queryByText(/case stud/i)).toBeNull();
 });
 
-test("a draft case study is a 404", () => {
-  vi.stubEnv("SHOW_DRAFTS", "");
-  expect(() => entryLoader({ params: { slug: "environmental-intelligence" } } as never)).toThrow(
-    expect.objectContaining({ init: expect.objectContaining({ status: 404 }) })
-  );
-});
-
 test("work links to both case studies", async () => {
   render(<Stub initialEntries={["/work"]} />);
-  expect(await screen.findByRole("link", { name: "Environmental Intelligence Platform" }))
-    .toHaveAttribute("href", "/work/environmental-intelligence");
-  expect(screen.getByRole("link", { name: "Regulatory Intelligence Platform" }))
-    .toHaveAttribute("href", "/work/regulatory-intelligence");
+  expect(await screen.findByRole("link", { name: "Processing geospatial data within limits" }))
+    .toHaveAttribute("href", "/work/geospatial-processing");
+  expect(screen.getByRole("link", { name: "Modernizing a system already in use" }))
+    .toHaveAttribute("href", "/work/modernizing-a-live-system");
 });
 
 test("every piece of work states a role and a status", async () => {
@@ -47,11 +42,16 @@ test("every piece of work states a role and a status", async () => {
   }
 });
 
-test("a case study shows its status and leaves out sections that have no content", async () => {
-  render(<Stub initialEntries={["/work/environmental-intelligence"]} />);
+test("a case study shows its status", async () => {
+  render(<Stub initialEntries={["/work/geospatial-processing"]} />);
   expect(await screen.findAllByRole("heading", { level: 1 })).toHaveLength(1);
   expect(screen.getByText(/Status: Ongoing/)).toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: /trade-offs|lessons/i })).toBeNull();
+});
+
+test.each(readEntries("work").map(({ slug }) => slug))("%s gives a trade-off and what was learned", async (slug) => {
+  render(<Stub initialEntries={[`/work/${slug}`]} />);
+  expect(await screen.findByRole("heading", { name: "The main trade-off" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "What I learned" })).toBeInTheDocument();
 });
 
 test("an unknown case study is a 404", () => {
@@ -61,7 +61,7 @@ test("an unknown case study is a 404", () => {
 });
 
 test("a case study links to its own sections", async () => {
-  const { container } = render(<Stub initialEntries={["/work/environmental-intelligence"]} />);
+  const { container } = render(<Stub initialEntries={["/work/geospatial-processing"]} />);
   const links = within(await screen.findByRole("navigation", { name: "On this page" })).getAllByRole("link");
   expect(links.map((link) => link.textContent)).toEqual(
     screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
@@ -82,7 +82,7 @@ test("each case study leads to the next, and the last one back to the first", as
 });
 
 test("the section a reader picks stays marked until they scroll themselves", async () => {
-  render(<Stub initialEntries={["/work/environmental-intelligence"]} />);
+  render(<Stub initialEntries={["/work/geospatial-processing"]} />);
   const nav = within(await screen.findByRole("navigation", { name: "On this page" }));
   const current = () => nav.getAllByRole("link").find((link) => link.hasAttribute("aria-current"))?.textContent;
 
@@ -93,7 +93,7 @@ test("the section a reader picks stays marked until they scroll themselves", asy
   // jsdom puts every heading at the top of the window, so reading on means the last one.
   fireEvent.wheel(window);
   fireEvent.scroll(window);
-  expect(current()).toBe("Status");
+  expect(current()).toBe("My part");
 });
 
 test.each(readEntries("work").map(({ slug }) => slug))("%s draws its flow and describes it in words", async (slug) => {

@@ -40,7 +40,7 @@ export const loader = () => {
     studies: studies.slice(0, 2),
     // Shown only while no case study is published.
     otherWork: studies.length > 0 ? [] : shorterWork.slice(0, 2).map(({ title, summary }) => ({ title, summary })),
-    flowStudy: studies.find(({ href }) => href === "/work/environmental-intelligence")?.href,
+    flowStudy: studies.find(({ href }) => href === "/work/geospatial-processing")?.href,
     writing: mergeWriting(readEntries("writing"), articles).slice(0, 3),
   };
 };
