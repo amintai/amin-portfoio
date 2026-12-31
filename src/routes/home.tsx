@@ -7,6 +7,7 @@ import { Section } from "../components/Section";
 import { articles } from "../content/articles";
 import { labItems } from "../content/lab";
 import { profile } from "../content/profile";
+import { shorterWork } from "../content/shorter-work";
 import { readEntries } from "../lib/content.server";
 import { pageMeta, profilePageJsonLd } from "../lib/meta";
 import { mergeWriting, writingMeta } from "../lib/writing";
@@ -28,17 +29,21 @@ const focus = [
   },
 ];
 
-export const loader = () => ({
-  studies: readEntries("work")
-    .slice(0, 2)
-    .map(({ slug, title, summary, cover }) => ({
-      title,
-      summary,
-      cover: cover ?? undefined,
-      href: `/work/${slug}`,
-    })),
-  writing: mergeWriting(readEntries("writing"), articles).slice(0, 3),
-});
+export const loader = () => {
+  const studies = readEntries("work").map(({ slug, title, summary, cover }) => ({
+    title,
+    summary,
+    cover: cover ?? undefined,
+    href: `/work/${slug}`,
+  }));
+  return {
+    studies: studies.slice(0, 2),
+    // Shown only while no case study is published.
+    otherWork: studies.length > 0 ? [] : shorterWork.slice(0, 2).map(({ title, summary }) => ({ title, summary })),
+    flowStudy: studies.find(({ href }) => href === "/work/environmental-intelligence")?.href,
+    writing: mergeWriting(readEntries("writing"), articles).slice(0, 3),
+  };
+};
 
 export const meta = () =>
   pageMeta({
@@ -69,11 +74,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </a>
           </div>
         </div>
-        <JobFlow />
+        <JobFlow study={loaderData.flowStudy} />
       </div>
 
       <Section title="Selected work" more={{ to: "/work", label: "All work" }}>
-        <EntryList level={3} items={loaderData.studies} layout="cards" />
+        {loaderData.studies.length > 0 ? (
+          <EntryList level={3} items={loaderData.studies} layout="cards" />
+        ) : (
+          <EntryList level={3} items={loaderData.otherWork} />
+        )}
       </Section>
 
       <Section title="What I focus on" tinted>

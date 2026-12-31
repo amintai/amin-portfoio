@@ -7,8 +7,9 @@ const lanes = [214, 242, 270];
 /**
  * Three jobs moving through a queue. Two are processed at a time, and the third stalls and is retried.
  * The movement is all CSS, plays once, and rests with every job complete.
+ * `study` is the address of a case study that uses this design, when one is published.
  */
-export function JobFlow() {
+export function JobFlow({ study }: { study?: string }) {
   const [run, setRun] = useState(0);
   return (
     <figure className="flow">
@@ -51,7 +52,7 @@ export function JobFlow() {
           goes back to the queue.
         </p>
         <div className="flow-actions">
-          <PageLink to="/work/environmental-intelligence">Where I've used this</PageLink>
+          {study && <PageLink to={study}>Where I've used this</PageLink>}
           <button type="button" onClick={() => setRun(run + 1)}>
             Play again
           </button>

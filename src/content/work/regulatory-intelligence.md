@@ -1,6 +1,7 @@
 ---
 title: Regulatory Intelligence Platform
 summary: "Modernizing an existing regulatory product: framework upgrades, quality-control gates, background processing and better observability."
+draft: true
 cover: approval
 role: Technical leadership and full-stack engineering
 status: Contributed to an existing product

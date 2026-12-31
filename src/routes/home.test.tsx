@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { roles } from "../content/experience";
 import Home, { loader } from "./home";
 
 const Stub = createRoutesStub([{ path: "/", Component: Home as never, loader: loader as never }]);
+afterEach(() => void vi.unstubAllEnvs());
 const drawing = () => screen.getByRole("img", { name: /Three jobs/ });
 const section = (name: string) => screen.getByRole("region", { name });
 
@@ -31,6 +32,24 @@ test("stays short", async () => {
   expect(within(section("Selected work")).getAllByRole("heading", { level: 3 })).toHaveLength(2);
   expect(within(section("Recent writing")).getAllByRole("heading", { level: 3 })).toHaveLength(3);
   expect(within(section("From the lab")).getAllByRole("heading", { level: 3 })).toHaveLength(3);
+});
+
+test("selected work links to published case studies, and so does the drawing", async () => {
+  vi.stubEnv("SHOW_DRAFTS", "1");
+  render(<Stub />);
+  await screen.findByRole("heading", { level: 1 });
+  expect(within(section("Selected work")).getAllByRole("link", { name: /Platform$/ })).toHaveLength(2);
+  expect(screen.getByRole("link", { name: "Where I've used this" }))
+    .toHaveAttribute("href", "/work/environmental-intelligence");
+});
+
+test("with no published case study, selected work shows other work and nothing links to a missing page", async () => {
+  render(<Stub />);
+  await screen.findByRole("heading", { level: 1 });
+  const titles = within(section("Selected work")).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+  expect(titles).toEqual(["Video platform", "Business estimation platform"]);
+  expect(screen.queryByRole("link", { name: "Where I've used this" })).toBeNull();
+  for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).not.toMatch(/^\/work\//);
 });
 
 test("contact offers email", async () => {

@@ -94,6 +94,9 @@ export function parseEntry(slug: string, source: string): Entry {
   };
 }
 
+/** `SHOW_DRAFTS=1 yarn dev` shows drafts for review. A production build never does. */
+const showDrafts = () => process.env.SHOW_DRAFTS === "1" && process.env.NODE_ENV !== "production";
+
 /** Published entries only, newest first; undated entries come last. */
 export function readEntries(
   kind: "work" | "writing",
@@ -103,7 +106,7 @@ export function readEntries(
   return readdirSync(dir)
     .filter((file) => file.endsWith(".md"))
     .map((file) => parseEntry(file.slice(0, -3), readFileSync(join(dir, file), "utf8")))
-    .filter((entry) => !entry.draft)
+    .filter((entry) => !entry.draft || showDrafts())
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.slug.localeCompare(b.slug));
 }
 

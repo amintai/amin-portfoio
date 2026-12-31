@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import { profile, SITE_URL } from "../src/content/profile";
-import { publicPaths } from "../src/lib/content.server";
+import { parseEntry, publicPaths } from "../src/lib/content.server";
 import vercel from "../vercel.json";
 
 const read = (file: string) => readFileSync(join("build/client", file), "utf8");
@@ -77,10 +77,17 @@ test("the manifest icons exist at the sizes it gives", () => {
 test("drafts appear nowhere in the built site", () => {
   const files = readdirSync("build/client", { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
   expect(files.length).toBeGreaterThan(10);
+  const drafts = ["work", "writing"].flatMap((kind) =>
+    readdirSync(join("src/content", kind)).flatMap((file) => {
+      const { slug, title, draft } = parseEntry(file.slice(0, -3), readFileSync(join("src/content", kind, file), "utf8"));
+      return draft ? [slug, title] : [];
+    })
+  );
+  expect(drafts).toContain("example-note");
   for (const file of files) {
     const path = join(file.parentPath, file.name);
-    expect(path).not.toContain("example-note");
-    expect(readFileSync(path, "latin1").includes("Example note"), path).toBe(false);
+    const text = readFileSync(path, "latin1");
+    for (const name of drafts) expect(path.includes(name) || text.includes(name), `${name} in ${path}`).toBe(false);
   }
 });
 
