@@ -41,12 +41,11 @@ test("stays short", async () => {
   expect(within(section("Products I've built on my own")).getAllByRole("heading", { level: 3 })).toHaveLength(3);
 });
 
-test("selected work links to published case studies, and so does the drawing", async () => {
+test("selected work links to published case studies, and the drawing to its explanation", async () => {
   render(<Stub />);
   await screen.findByRole("heading", { level: 1 });
   expect(within(section("Selected work")).getAllByRole("link", { name: /geospatial data|already in use/ })).toHaveLength(2);
-  expect(screen.getByRole("link", { name: "Where I've used this" }))
-    .toHaveAttribute("href", "/work/geospatial-processing");
+  expect(screen.getByRole("link", { name: "How this works" })).toHaveAttribute("href", "/concepts#stalled-job");
 });
 
 test("with no published case study, selected work shows other work and nothing links to a missing page", async () => {
@@ -55,7 +54,6 @@ test("with no published case study, selected work shows other work and nothing l
   await screen.findByRole("heading", { level: 1 });
   const titles = within(section("Selected work")).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
   expect(titles).toEqual(["Video platform", "Business estimation platform"]);
-  expect(screen.queryByRole("link", { name: "Where I've used this" })).toBeNull();
   for (const link of screen.getAllByRole("link")) expect(link.getAttribute("href")).not.toMatch(/^\/work\//);
 });
 

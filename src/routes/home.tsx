@@ -62,7 +62,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </a>
           </div>
         </div>
-        <HeroStories published={loaderData.published} />
+        <HeroStories />
       </div>
 
       <Section title="Selected work" more={{ to: "/work", label: "All work" }}>

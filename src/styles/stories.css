@@ -1,10 +1,11 @@
-/* The stories in the home page hero. Shapes rest at their ending; the keyframes only add the way there. */
+/* The drawings on the home page and /concepts. Shapes rest at their ending; the keyframes only add the way there. */
 
 .dot {
   fill: var(--accent);
 }
 
 .dot,
+.tile,
 .load-first,
 .load-rest {
   transform: translate(var(--x), var(--y));
@@ -24,6 +25,7 @@
   fill: #d3dbe8;
 }
 
+.bar,
 .coverage-bar,
 .load-first {
   fill: var(--accent);
@@ -38,6 +40,46 @@
   stroke: var(--accent);
   stroke-width: 2.5;
   stroke-linecap: round;
+}
+
+/* On its way out by the end. */
+.gone {
+  opacity: 0;
+}
+
+.part {
+  fill: #dbe5fd;
+  stroke: var(--accent);
+}
+
+.part-update {
+  fill: #a9bff5;
+}
+
+.slot {
+  fill: none;
+  stroke: #b4c0d5;
+  stroke-dasharray: 5 5;
+}
+
+.amber-line {
+  stroke: var(--stalled);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.switch {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.switch-post {
+  fill: var(--accent);
+}
+
+.person {
+  fill: var(--accent);
 }
 
 /* Text and controls */
@@ -173,6 +215,7 @@
     animation-fill-mode: backwards;
   }
 
+  .move,
   .cell-missing,
   .coverage-result,
   .coverage-bar,
@@ -219,6 +262,58 @@
   .load-later { animation-name: load-appear; }
   .spec-idea { animation-name: spec-idea; }
   .spec-review { animation-name: spec-review; }
+
+  .ai-says { animation-name: ai-says; transform-box: fill-box; transform-origin: left; }
+  .ai-review { animation-name: ai-review; }
+  .ai-ceiling { animation-name: ai-ceiling; }
+  .ai-capped { animation-name: ai-capped; transform-box: fill-box; transform-origin: left; }
+  .ai-shown { animation-name: ai-shown; }
+  .reply-answer { animation-name: reply-answer; }
+  .reply-email { animation-name: reply-email; }
+  .reply-saved { animation-name: reply-saved; }
+  .reply-sent { animation-name: reply-sent; }
+  .part-new { animation-name: part-new; }
+  .part-old-name { animation-name: part-old-name; }
+  .part-new-name { animation-name: story-in; }
+  .part-new,
+  .part-old-name,
+  .part-new-name { animation-duration: 0.5s; animation-delay: calc(1s + var(--i) * 0.95s); }
+  .part-request { animation-name: part-request; animation-duration: 1.4s; animation-delay: calc(0.4s + var(--i) * 0.95s); }
+  .twice-first { animation-name: twice-first; }
+  .twice-second { animation-name: twice-second; }
+  .twice-running { animation-name: twice-running; }
+  .twice-note { animation-name: twice-note; }
+  .old-label { animation-name: old-label; }
+  .new-label { animation-name: new-label; }
+  .old-bar { animation-name: old-bar; transform-box: fill-box; transform-origin: bottom; }
+  .old-progress { animation-name: old-progress; transform-box: fill-box; transform-origin: left; }
+  .breaker-a { animation-name: breaker-a; }
+  .breaker-b { animation-name: breaker-b; }
+  .breaker-c { animation-name: breaker-c; }
+  .breaker-test { animation-name: breaker-test; }
+  .breaker-switch { animation-name: breaker-switch; transform-origin: 160px 144px; }
+  .breaker-service { animation-name: breaker-service; }
+  .breaker-failing { animation-name: breaker-failing; }
+  .breaker-paused { animation-name: breaker-paused; }
+  .breaker-working { animation-name: breaker-working; }
+  .tile-in { animation-name: tile-in; animation-duration: 0.9s; animation-delay: calc(0.5s + var(--i) * 1.1s); }
+  .find-slow { animation-name: find-slow; animation-timing-function: step-end; }
+  .find-fast { animation-name: find-fast; }
+  .find-slow-result { animation-name: find-slow-result; }
+  .find-fast-result { animation-name: find-fast-result; }
+  .release-1 { animation-name: release-1; }
+  .release-2 { animation-name: release-2; }
+  .release-3 { animation-name: release-3; }
+  .release-4 { animation-name: release-4; }
+  .release-5 { animation-name: release-5; }
+  .person-first { animation-name: person-first; }
+  .person-some { animation-name: person-some; }
+  .person-rest { animation-name: person-rest; }
+  .item-first { animation-name: item-first; }
+  .item-second { animation-name: item-second; }
+  .item-lock { animation-name: item-lock; }
+  .item-one { animation-name: item-one; }
+  .item-none { animation-name: item-none; }
 
   /* Also held while someone is on the link, so it can't change under them. */
   .stories[data-still] *,
@@ -351,4 +446,303 @@
   0%, 40% { stroke: #ccd5e4; }
   43%, 53% { stroke: var(--stalled); }
   58%, 100% { stroke: #ccd5e4; }
+}
+
+/* Code has the last word over AI */
+
+@keyframes ai-says {
+  0%, 4% { transform: scaleX(0); }
+  26%, 100% { transform: scaleX(1); }
+}
+
+@keyframes ai-review {
+  0%, 28% { opacity: 0; }
+  38%, 100% { opacity: 1; }
+}
+
+@keyframes ai-ceiling {
+  0%, 46% { opacity: 0; }
+  54%, 100% { opacity: 1; }
+}
+
+@keyframes ai-capped {
+  0%, 56% { transform: scaleX(0); }
+  82%, 100% { transform: scaleX(1); }
+}
+
+@keyframes ai-shown {
+  0%, 78% { opacity: 0; }
+  86%, 100% { opacity: 1; }
+}
+
+/* Reply now, work later */
+
+@keyframes reply-answer {
+  0% { transform: translate(75px, 92px); opacity: 0; }
+  4%, 8% { transform: translate(75px, 92px); opacity: 1; }
+  20%, 24% { transform: translate(325px, 92px); }
+  36%, 100% { transform: translate(75px, 92px); }
+}
+
+@keyframes reply-email {
+  0%, 26% { transform: translate(325px, 92px); opacity: 0; }
+  31%, 36% { transform: translate(325px, 92px); opacity: 1; }
+  50%, 66% { transform: translate(325px, 300px); }
+  90%, 100% { transform: translate(75px, 300px); }
+}
+
+@keyframes reply-saved {
+  0%, 35% { opacity: 0; }
+  41%, 100% { opacity: 1; }
+}
+
+@keyframes reply-sent {
+  0%, 88% { opacity: 0; }
+  95%, 100% { opacity: 1; }
+}
+
+/* Upgrade a system while it runs */
+
+@keyframes part-new {
+  from { fill: var(--bg); stroke: #ccd5e4; }
+}
+
+@keyframes part-old-name {
+  from { opacity: 1; }
+}
+
+@keyframes part-request {
+  0% { transform: translate(20px, 180px); opacity: 0; }
+  8% { transform: translate(20px, 180px); opacity: 1; }
+  70% { transform: translate(370px, 180px); }
+  100% { transform: translate(var(--x), var(--y)); }
+}
+
+/* Asked twice, done once */
+
+@keyframes twice-first {
+  0% { transform: translate(100px, 60px); opacity: 0; }
+  4%, 8% { transform: translate(100px, 60px); opacity: 1; }
+  22%, 72% { transform: translate(100px, 178px); }
+  88%, 100% { transform: translate(100px, 302px); }
+}
+
+@keyframes twice-second {
+  0%, 28% { transform: translate(300px, 60px); opacity: 0; fill: var(--accent); }
+  33%, 36% { transform: translate(300px, 60px); opacity: 1; fill: var(--accent); }
+  42% { transform: translate(300px, 126px); fill: var(--accent); }
+  45%, 48% { transform: translate(300px, 126px); fill: var(--stalled); }
+  58%, 100% { transform: translate(300px, 60px); fill: var(--accent); }
+}
+
+@keyframes twice-running {
+  0%, 42% { stroke: #ccd5e4; }
+  45%, 50% { stroke: var(--stalled); }
+  58%, 100% { stroke: #ccd5e4; }
+}
+
+@keyframes twice-note {
+  0%, 54% { opacity: 0; }
+  62%, 100% { opacity: 1; }
+}
+
+/* Old answer first, fresh one next */
+
+@keyframes old-label {
+  0%, 76% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
+
+@keyframes new-label {
+  0%, 78% { opacity: 0; }
+  86%, 100% { opacity: 1; }
+}
+
+@keyframes old-bar {
+  0%, 76% { transform: scaleY(var(--from)); fill: #b4c0d5; }
+  88%, 100% { transform: scaleY(1); fill: var(--accent); }
+}
+
+@keyframes old-progress {
+  0%, 6% { transform: scaleX(0); }
+  74%, 100% { transform: scaleX(1); }
+}
+
+/* Stop calling a failing service */
+
+@keyframes breaker-a {
+  0%, 0% { transform: translate(70px, 144px); opacity: 0; fill: var(--accent); }
+  2% { transform: translate(70px, 144px); opacity: 1; fill: var(--accent); }
+  11% { transform: translate(330px, 144px); fill: var(--accent); }
+  13%, 15% { transform: translate(330px, 144px); opacity: 1; fill: var(--stalled); }
+  18%, 100% { transform: translate(330px, 144px); opacity: 0; fill: var(--stalled); }
+}
+
+@keyframes breaker-b {
+  0%, 15% { transform: translate(70px, 144px); opacity: 0; fill: var(--accent); }
+  17% { transform: translate(70px, 144px); opacity: 1; fill: var(--accent); }
+  26% { transform: translate(330px, 144px); fill: var(--accent); }
+  28%, 30% { transform: translate(330px, 144px); opacity: 1; fill: var(--stalled); }
+  33%, 100% { transform: translate(330px, 144px); opacity: 0; fill: var(--stalled); }
+}
+
+@keyframes breaker-c {
+  0%, 40% { transform: translate(70px, 144px); opacity: 0; }
+  43% { transform: translate(70px, 144px); opacity: 1; }
+  48%, 50% { transform: translate(146px, 144px); opacity: 1; }
+  55% { transform: translate(70px, 144px); opacity: 1; }
+  58%, 100% { transform: translate(70px, 144px); opacity: 0; }
+}
+
+@keyframes breaker-test {
+  0%, 68% { transform: translate(70px, 144px); opacity: 0; }
+  72% { transform: translate(70px, 144px); opacity: 1; }
+  84%, 100% { transform: translate(330px, 144px); }
+}
+
+@keyframes breaker-switch {
+  0%, 33% { transform: rotate(0); }
+  38%, 64% { transform: rotate(-38deg); }
+  70%, 100% { transform: rotate(0); }
+}
+
+@keyframes breaker-service {
+  0%, 10% { stroke: #ccd5e4; }
+  13%, 82% { stroke: var(--stalled); }
+  87%, 100% { stroke: #ccd5e4; }
+}
+
+@keyframes breaker-failing {
+  0%, 12% { opacity: 0; }
+  15%, 34% { opacity: 1; }
+  37%, 100% { opacity: 0; }
+}
+
+@keyframes breaker-paused {
+  0%, 37% { opacity: 0; }
+  40%, 64% { opacity: 1; }
+  67%, 100% { opacity: 0; }
+}
+
+@keyframes breaker-working {
+  0%, 84% { opacity: 0; }
+  90%, 100% { opacity: 1; }
+}
+
+/* Separate apps, one page */
+
+@keyframes tile-in {
+  0% { transform: translate(var(--x), 252px); opacity: 0; }
+  20% { transform: translate(var(--x), 240px); opacity: 1; }
+}
+
+/* Find it without reading everything. The slow side stops on each row. */
+
+@keyframes find-slow {
+  0% { transform: translate(var(--x), 44px); }
+  15% { transform: translate(var(--x), 73px); }
+  26% { transform: translate(var(--x), 102px); }
+  37% { transform: translate(var(--x), 131px); }
+  48% { transform: translate(var(--x), 160px); }
+  59% { transform: translate(var(--x), 189px); }
+  70% { transform: translate(var(--x), 218px); }
+  81% { transform: translate(var(--x), 247px); }
+}
+
+@keyframes find-fast {
+  0%, 6% { transform: translate(var(--x), 44px); }
+  18%, 100% { transform: translate(var(--x), var(--y)); }
+}
+
+@keyframes find-slow-result {
+  0%, 82% { opacity: 0; }
+  88%, 100% { opacity: 1; }
+}
+
+@keyframes find-fast-result {
+  0%, 18% { opacity: 0; }
+  25%, 100% { opacity: 1; }
+}
+
+/* Release to a few people first */
+
+@keyframes release-1 {
+  0%, 3% { opacity: 0; }
+  6%, 18% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+
+@keyframes release-2 {
+  0%, 22% { opacity: 0; }
+  25%, 40% { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+
+@keyframes release-3 {
+  0%, 44% { opacity: 0; }
+  47%, 55% { opacity: 1; }
+  57%, 100% { opacity: 0; }
+}
+
+@keyframes release-4 {
+  0%, 58% { opacity: 0; }
+  61%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes release-5 {
+  0%, 77% { opacity: 0; }
+  81%, 100% { opacity: 1; }
+}
+
+@keyframes person-first {
+  0%, 4% { fill: #b4c0d5; }
+  8%, 14% { fill: var(--accent); }
+  17%, 23% { fill: var(--stalled); }
+  28%, 43% { fill: #b4c0d5; }
+  47%, 100% { fill: var(--accent); }
+}
+
+@keyframes person-some {
+  0%, 57% { fill: #b4c0d5; }
+  62%, 100% { fill: var(--accent); }
+}
+
+@keyframes person-rest {
+  0%, 75% { fill: #b4c0d5; }
+  83%, 100% { fill: var(--accent); }
+}
+
+/* Two buyers, one item left */
+
+@keyframes item-first {
+  0% { transform: translate(100px, 68px); opacity: 0; }
+  4%, 10% { transform: translate(100px, 68px); opacity: 1; }
+  22%, 42% { transform: translate(100px, 174px); }
+  56%, 100% { transform: translate(100px, 316px); }
+}
+
+@keyframes item-second {
+  0% { transform: translate(300px, 68px); opacity: 0; fill: var(--accent); }
+  4%, 10% { transform: translate(300px, 68px); opacity: 1; fill: var(--accent); }
+  20% { transform: translate(300px, 112px); fill: var(--accent); }
+  24%, 48% { transform: translate(300px, 112px); fill: var(--stalled); }
+  62%, 72% { transform: translate(300px, 174px); fill: var(--accent); }
+  88%, 100% { transform: translate(300px, 316px); fill: var(--accent); }
+}
+
+@keyframes item-lock {
+  0%, 16% { stroke: #ccd5e4; }
+  22%, 44% { stroke: var(--accent); }
+  52%, 100% { stroke: #ccd5e4; }
+}
+
+@keyframes item-one {
+  0%, 36% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+
+@keyframes item-none {
+  0%, 38% { opacity: 0; }
+  43%, 100% { opacity: 1; }
 }
