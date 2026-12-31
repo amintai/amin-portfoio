@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { HeroStories } from "./HeroStories";
-import { stories } from "./stories";
+import { heroConcepts as stories } from "../content/concepts";
 
 let scrollTo: (onScreen: boolean) => void;
 
@@ -17,7 +17,7 @@ beforeEach(() => {
       disconnect() {}
     }
   );
-  const Stub = createRoutesStub([{ path: "/", Component: () => <HeroStories published={[]} /> }]);
+  const Stub = createRoutesStub([{ path: "/", Component: () => <HeroStories /> }]);
   render(<Stub />);
 });
 
@@ -125,4 +125,11 @@ test("announces only what the visitor chose", () => {
   expect(screen.getByRole("status")).toBeEmptyDOMElement();
   press(stories[4].name);
   expect(screen.getByRole("status")).toHaveTextContent(stories[4].name);
+});
+
+test("each story links to its explanation", () => {
+  for (const { id, name } of stories) {
+    press(name);
+    expect(screen.getByRole("link", { name: "How this works" })).toHaveAttribute("href", `/concepts#${id}`);
+  }
 });

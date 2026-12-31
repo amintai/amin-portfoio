@@ -726,6 +726,101 @@ a:hover > .arrow-left {
   padding: 1.1rem 0;
 }
 
+/* Concepts */
+
+.concept-index {
+  display: grid;
+  gap: 1.5rem 2rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--tint);
+}
+
+.concept-index p {
+  font-weight: 600;
+}
+
+.concept-index ul {
+  margin-top: 0.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.concept-index a {
+  display: block;
+  padding: 0.35rem 0;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.concept-index a:hover {
+  text-decoration: underline;
+}
+
+.concept .story-controls {
+  justify-content: center;
+}
+
+.concept {
+  /* A link to an idea lands on its drawing, just past the line above it. */
+  scroll-margin-top: -1.25rem;
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.concept h3 {
+  font-size: 1.5rem;
+}
+
+.concept .meta {
+  margin-top: 0.35rem;
+}
+
+.concept-idea {
+  margin-top: 0.9rem;
+  font-size: 1.1rem;
+}
+
+.concept dl {
+  margin-top: 1.25rem;
+}
+
+.concept dl > div + div {
+  margin-top: 0.9rem;
+}
+
+.concept dt {
+  font-weight: 600;
+}
+
+.concept dd {
+  margin: 0;
+}
+
+.concept dl + p {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .concept {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+
+  .concept-index {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .concept-index {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 /* Pictures */
 
 .frame {
@@ -1002,6 +1097,17 @@ a:hover > .arrow-left {
 }
 
 /* On phones the picture fills the row, so there is no free corner for the arrow. */
+@media (max-width: 22rem) {
+  /* Keeps the menu to two rows on the smallest phones. */
+  .header ul {
+    column-gap: 0.68rem;
+  }
+
+  .header li a {
+    font-size: 0.88rem;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .row.has-cover > .arrow {
     display: none;
@@ -1028,7 +1134,7 @@ a:hover > .arrow-left {
   }
 
   .header ul {
-    gap: 0 1.6rem;
+    gap: 0 1rem;
   }
 
   .header li a {
@@ -1134,6 +1240,12 @@ a:hover > .arrow-left {
     display: grid;
     grid-row: span 3;
     grid-template-rows: subgrid;
+  }
+}
+
+@media (min-width: 64rem) {
+  .header ul {
+    column-gap: 1.6rem;
   }
 }
 

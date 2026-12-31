@@ -1,4 +1,5 @@
 import { articles } from "../content/articles";
+import { concepts } from "../content/concepts";
 import { labItems } from "../content/lab";
 import { profile, SITE_URL } from "../content/profile";
 import { readEntries } from "../lib/content.server";
@@ -18,6 +19,10 @@ export function loader() {
     "## Work",
     link("All work", "/work"),
     ...readEntries("work").map((e) => link(e.title, `/work/${e.slug}`, e.summary)),
+    "",
+    "## Concepts",
+    link("All concepts", "/concepts", "engineering ideas with an example, a fix and what each one costs"),
+    ...concepts.map((c) => link(c.name, `/concepts#${c.id}`, `${c.caption} (${c.known})`)),
     "",
     "## Writing",
     link("All writing", "/writing"),
