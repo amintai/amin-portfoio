@@ -3,6 +3,7 @@ import { profile } from "../content/profile";
 export function Footer() {
   return (
     <footer className="footer">
+      <div className="footer-inner">
       <p className="muted">
         {profile.name}, {profile.location}
       </p>
@@ -16,6 +17,7 @@ export function Footer() {
           </li>
         ))}
       </ul>
+      </div>
     </footer>
   );
 }

@@ -78,3 +78,13 @@ test("the sharing image is a 1200 by 630 PNG", () => {
   const png = readFileSync("build/client/og.png");
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
+
+// The CSS minifier once turned the shared animation settings into "animation: none".
+test("the jobs in the home page drawing still move after the CSS is minified", () => {
+  const css = readdirSync("build/client/assets")
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => read(join("assets", file)))
+    .join("");
+  expect(css).toMatch(/\.job\{[^}]*animation-duration:4\.6s/);
+  expect(css).not.toMatch(/\.job\{[^}]*animation:none/);
+});

@@ -16,7 +16,8 @@ export default function Lab() {
       </div>
       <EntryList
         level={2}
-        items={labItems.map(({ name, status, summary, links }) => ({
+        items={labItems.map(({ name, status, summary, links, cover }) => ({
+          cover,
           title: name,
           summary,
           links,

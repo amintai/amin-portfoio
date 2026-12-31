@@ -531,15 +531,10 @@
   resolved "https://registry.yarnpkg.com/@exodus/bytes/-/bytes-1.16.0.tgz#954c9d9dd7eec15b966b2e8f2d883c04295b720c"
   integrity sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA==
 
-"@fontsource-variable/source-sans-3@^6.0.2":
-  version "6.0.2"
-  resolved "https://registry.yarnpkg.com/@fontsource-variable/source-sans-3/-/source-sans-3-6.0.2.tgz#8131bb7b5cf049c5b1bbbc2790165aac06c50869"
-  integrity sha512-iDXBu4BtdOomzBoLqimF4Ihf5QSzYmwzLnMpaWSjwecH1WQbNrBhx8C9WsKsYo0Sbv5OMqqcIimmnebTbtf7Cw==
-
-"@fontsource-variable/source-serif-4@^6.0.3":
-  version "6.0.3"
-  resolved "https://registry.yarnpkg.com/@fontsource-variable/source-serif-4/-/source-serif-4-6.0.3.tgz#0d334f654f25d7ebd9f76ad757de64ccb91ad44c"
-  integrity sha512-ZJvC+UPnoOwyH/4BUJwPMUK6n1/Ergkt/BrpLYbJnHw0pk7OAnKciGgje2mQ8jzyIvndylLT9szGLMS8XO+y9Q==
+"@fontsource-variable/figtree@^6.0.1":
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/figtree/-/figtree-6.0.1.tgz#26f891b993fc4f8fcf6389120edc4f7c38823e2c"
+  integrity sha512-F85BdAajd8zdEcFGm+98Po8N64bls9ME7SfFD+YJzi983zN0Kzps5r8oiQTqpq5hmOHMVIet4wKMUwpPVtzUiw==
 
 "@humanfs/core@^0.19.2":
   version "0.19.2"

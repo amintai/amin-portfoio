@@ -1,13 +1,13 @@
-import { Link } from "react-router";
 import type { Route } from "./+types/home";
+import { Experience } from "../components/Experience";
 import { EntryList } from "../components/EntryList";
+import { JobFlow } from "../components/JobFlow";
+import { PageLink } from "../components/PageLink";
 import { Section } from "../components/Section";
 import { articles } from "../content/articles";
-import { roles } from "../content/experience";
 import { labItems } from "../content/lab";
 import { profile, SITE_URL } from "../content/profile";
 import { readEntries } from "../lib/content.server";
-import { formatRange } from "../lib/dates";
 import { pageMeta } from "../lib/meta";
 import { mergeWriting, writingMeta } from "../lib/writing";
 
@@ -31,7 +31,12 @@ const focus = [
 export const loader = () => ({
   studies: readEntries("work")
     .slice(0, 2)
-    .map(({ slug, title, summary }) => ({ title, summary, href: `/work/${slug}` })),
+    .map(({ slug, title, summary, cover }) => ({
+      title,
+      summary,
+      cover: cover ?? undefined,
+      href: `/work/${slug}`,
+    })),
   writing: mergeWriting(readEntries("writing"), articles).slice(0, 3),
 });
 
@@ -55,21 +60,31 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <div className="hero">
-        <p className="muted">
-          {profile.title} at {profile.employer}
-        </p>
-        <h1>{profile.headline}</h1>
-        <p className="lead">{profile.summary}</p>
+        <div className="hero-text">
+          <h1>{profile.headline}</h1>
+          <div className="lead">
+            <p className="who">
+              {profile.title} at {profile.employer}
+            </p>
+            <p>{profile.summary}</p>
+          </div>
+          <div className="actions">
+            <PageLink className="button" to="/work">
+              See my work
+            </PageLink>
+            <a className="button button-quiet" href={`mailto:${profile.email}`}>
+              Email me
+            </a>
+          </div>
+        </div>
+        <JobFlow />
       </div>
 
-      <Section title="Selected work">
-        <EntryList level={3} items={loaderData.studies} />
-        <p>
-          <Link to="/work">All work</Link>
-        </p>
+      <Section title="Selected work" more={{ to: "/work", label: "All work" }}>
+        <EntryList level={3} items={loaderData.studies} layout="cards" />
       </Section>
 
-      <Section title="What I focus on">
+      <Section title="What I focus on" tinted>
         <div className="focus">
           {focus.map(({ title, text }) => (
             <div key={title}>
@@ -80,55 +95,62 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </div>
       </Section>
 
-      <Section title="Recent writing">
+      <Section title="About me" more={{ to: "/about", label: "More about me" }}>
+        <div className="columns">
+          <p>
+            I'm Amin, an engineer in Vadodara, India. I started on the frontend, building e-commerce
+            and manufacturing products with React and Next.js. Over more than five years at Tntra my
+            work has widened from features to whole systems: architecture, background processing,
+            reliability, cloud cost, and how teams decide what to build.
+          </p>
+          <p>
+            I still write code, and I like helping other engineers get better at it. Outside work I
+            build and run <a href="https://reviewai.pro/">ReviewAI</a>, share small open-source tools,
+            and write about what I learn along the way.
+          </p>
+        </div>
+      </Section>
+
+      <Section title="Experience" more={{ to: "/resume", label: "What I did in each role" }}>
+        <Experience />
+      </Section>
+
+      <Section title="Recent writing" more={{ to: "/writing", label: "All writing" }}>
         <EntryList
           level={3}
+          layout="cards"
           items={loaderData.writing.map((item) => ({
             title: item.title,
             href: item.href,
             summary: item.summary,
+            cover: item.cover,
             meta: [writingMeta(item)],
           }))}
         />
-        <p>
-          <Link to="/writing">All writing</Link>
-        </p>
       </Section>
 
-      <Section title="From the lab">
+      <Section title="From the lab" more={{ to: "/lab", label: "Everything in the lab" }}>
         <EntryList
           level={3}
           items={labItems
             .filter(({ name }) => labPicks.includes(name))
-            .map(({ name, status, summary, links }) => ({
+            .map(({ name, status, summary, links, cover }) => ({
               title: name,
+              cover,
               summary,
               links,
               meta: [status],
             }))}
         />
-        <p>
-          <Link to="/lab">Everything in the lab</Link>
-        </p>
-      </Section>
-
-      <Section title="Journey">
-        <p>Over five years at Tntra, from building features to thinking about whole systems.</p>
-        <dl className="journey">
-          {roles.map(({ title, start, end }) => (
-            <div className="journey-row" key={title}>
-              <dt>{formatRange(start, end)}</dt>
-              <dd>{title}</dd>
-            </div>
-          ))}
-        </dl>
       </Section>
 
       <Section title="Contact">
         <p>
-          If you're working on something in these areas, or want to compare notes, write to me at{" "}
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+          If you're working on something in these areas, or want to compare notes, write to me.
         </p>
+        <a className="contact-email" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
       </Section>
     </>
   );

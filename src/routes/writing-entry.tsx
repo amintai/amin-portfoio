@@ -1,4 +1,8 @@
-import { data, Link, useLoaderData, type LoaderFunctionArgs, type MetaArgs } from "react-router";
+import { data, useLoaderData, type LoaderFunctionArgs, type MetaArgs } from "react-router";
+import { Arrow } from "../components/Arrow";
+import { Contents } from "../components/Contents";
+import { titleTransition } from "../components/EntryTitle";
+import { PageLink } from "../components/PageLink";
 import { Prose } from "../components/Prose";
 import { profile, SITE_URL } from "../content/profile";
 import { readEntries } from "../lib/content.server";
@@ -35,14 +39,20 @@ export default function WritingEntry() {
   return (
     <article>
       <div className="page-head">
-        <h1>{entry.title}</h1>
+        <PageLink className="back" to="/writing">
+          <Arrow to="left" />
+          All writing
+        </PageLink>
+        <h1 className="title" style={{ viewTransitionName: titleTransition(`/writing/${entry.slug}`) }}>
+          {entry.title}
+        </h1>
         <p>{entry.summary}</p>
         {entry.date && <p className="meta">{formatDate(entry.date)}</p>}
       </div>
-      <Prose html={entry.html} />
-      <p className="section">
-        <Link to="/writing">All writing</Link>
-      </p>
+      <div className="reading">
+        {entry.sections.length > 1 && <Contents sections={entry.sections} />}
+        <Prose html={entry.html} />
+      </div>
     </article>
   );
 }

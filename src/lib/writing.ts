@@ -8,15 +8,17 @@ export type WritingItem = {
   source: Article["source"] | "Note";
   date: string | null;
   summary?: string;
+  cover?: string;
 };
 
 /** Notes on this site and articles published elsewhere, newest first; undated ones come last. */
 export function mergeWriting(notes: Entry[], articles: Article[]): WritingItem[] {
   const items: WritingItem[] = [
-    ...notes.map(({ slug, title, summary, date }) => ({
+    ...notes.map(({ slug, title, summary, date, cover }) => ({
       title,
       summary,
       date,
+      cover: cover ?? undefined,
       href: `/writing/${slug}`,
       source: "Note" as const,
     })),

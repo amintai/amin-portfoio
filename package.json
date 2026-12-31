@@ -19,8 +19,7 @@
     "test:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/source-sans-3": "^6.0.2",
-    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "@fontsource-variable/figtree": "^6.0.1",
     "@react-router/node": "7.18.8",
     "isbot": "^5.2.11",
     "marked": "^18.4.5",

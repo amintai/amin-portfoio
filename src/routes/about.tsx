@@ -1,6 +1,8 @@
-import { Link } from "react-router";
+import { PageLink } from "../components/PageLink";
+import { Experience } from "../components/Experience";
 import { Section } from "../components/Section";
-import { awards, education, roles } from "../content/experience";
+import { Skills } from "../components/Skills";
+import { awards, education } from "../content/experience";
 import { formatRange } from "../lib/dates";
 import { pageMeta } from "../lib/meta";
 
@@ -34,9 +36,16 @@ export default function About() {
         </p>
         <p>
           Outside work I build things to learn from them. <a href="https://reviewai.pro/">ReviewAI</a>{" "}
-          is the main one, and the rest are in <Link to="/lab">the lab</Link>. I'm especially
+          is the main one, and the rest are in <PageLink to="/lab">the lab</PageLink>. I'm especially
           interested in AI-assisted engineering: how specifications, plans and reviews can make the
           result better, rather than just quicker to produce.
+        </p>
+        <h2>Working with people</h2>
+        <p>
+          A good part of my job is helping other engineers. I've mentored teammates and React
+          interns, run knowledge-sharing sessions, and reviewed a lot of code. As my role has grown
+          I've also spent more time with product and design, making sure we agree on the problem
+          before we build the answer.
         </p>
         <h2>How I work</h2>
         <p>Build what matters. Keep complexity intentional.</p>
@@ -46,18 +55,12 @@ export default function About() {
         </p>
       </div>
 
-      <Section title="Roles at Tntra">
-        <dl className="journey">
-          {roles.map(({ title, start, end }) => (
-            <div className="journey-row" key={title}>
-              <dt>{formatRange(start, end)}</dt>
-              <dd>{title}</dd>
-            </div>
-          ))}
-        </dl>
-        <p>
-          <Link to="/resume">What I did in each role</Link>
-        </p>
+      <Section title="Experience" more={{ to: "/resume", label: "What I did in each role" }}>
+        <Experience />
+      </Section>
+
+      <Section title="What I work with">
+        <Skills />
       </Section>
 
       <Section title="Education and awards">

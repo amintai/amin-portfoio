@@ -1,6 +1,7 @@
 ---
 title: Environmental Intelligence Platform
 summary: Architecture for a new product that turns geospatial data into land-health assessments, using background processing with deliberate limits.
+cover: land
 role: Architecture and technical direction
 status: Ongoing
 ---
@@ -24,15 +25,27 @@ It is a greenfield product, so the work began with defining the architecture of 
 
 **A queue between asking and computing.** Requests for an assessment are recorded and queued, then processed in the background:
 
-```text
-request
-   ↓
-queued ←─────┐
-   ↓         │ retry
-processing ──┤
-   ↓         ↓
-complete   failed
-```
+<figure class="flow">
+<svg viewBox="0 0 400 348" role="img" aria-label="A request is queued, then processed. Processing ends in complete or failed, or goes back to the queue for a retry.">
+  <rect class="flow-stage" x="10" y="8" width="290" height="56" rx="10" />
+  <text x="155" y="42" text-anchor="middle">Request</text>
+  <path class="flow-line" d="M155 65v34m-6-7 6 7 6-7" />
+  <rect class="flow-stage" x="10" y="100" width="290" height="56" rx="10" />
+  <text x="155" y="134" text-anchor="middle">Queued</text>
+  <path class="flow-line" d="M155 157v34m-6-7 6 7 6-7" />
+  <rect class="flow-stage" x="10" y="192" width="290" height="56" rx="10" />
+  <text x="155" y="226" text-anchor="middle">Processing</text>
+  <path class="flow-line" d="M77 249v34m-6-7 6 7 6-7" />
+  <path class="flow-line" d="M233 249v34m-6-7 6 7 6-7" />
+  <rect class="flow-stage" x="10" y="284" width="135" height="56" rx="10" />
+  <text x="77.5" y="318" text-anchor="middle">Complete</text>
+  <rect class="flow-stage" x="165" y="284" width="135" height="56" rx="10" />
+  <text x="232.5" y="318" text-anchor="middle">Failed</text>
+  <path class="flow-line" d="M300 220h24a12 12 0 0 0 12-12v-68a12 12 0 0 0-12-12h-18" />
+  <path class="flow-line" d="m312 122-7 6 7 6" />
+  <text class="flow-note" x="347" y="180">Retry</text>
+</svg>
+</figure>
 
 The design puts limits on that flow and plans for work that fails:
 

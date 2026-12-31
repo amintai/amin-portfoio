@@ -8,10 +8,10 @@ test("about lists roles, education and awards", () => {
   const Stub = createRoutesStub([{ path: "/about", Component: About }]);
   render(<Stub initialEntries={["/about"]} />);
   for (const text of [
-    "Oct 2026 – Present",
-    "Apr 2025 – Oct 2026",
-    "Apr 2023 – Apr 2025",
-    "Aug 2021 – Apr 2023",
+    "Tntra · Oct 2026 – Present",
+    "Tntra · Apr 2025 – Oct 2026",
+    "Tntra · Apr 2023 – Apr 2025",
+    "Tntra · Aug 2021 – Apr 2023",
   ]) {
     expect(screen.getByText(text)).toBeInTheDocument();
   }

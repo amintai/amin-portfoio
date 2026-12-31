@@ -1,5 +1,6 @@
-import { Roles } from "../components/Roles";
+import { Experience } from "../components/Experience";
 import { Section } from "../components/Section";
+import { Skills } from "../components/Skills";
 import { education } from "../content/experience";
 import { profile } from "../content/profile";
 import { formatRange } from "../lib/dates";
@@ -13,7 +14,7 @@ export function ResumeAccess({ pdf }: { pdf: string | null }) {
   if (pdf) {
     return (
       <p>
-        <a href={pdf}>Download my resume (PDF)</a>
+        <a className="button" href={pdf}>Download my resume (PDF)</a>
       </p>
     );
   }
@@ -35,7 +36,10 @@ export default function Resume() {
         <ResumeAccess pdf={profile.resumePdf} />
       </div>
       <Section title="Experience at Tntra">
-        <Roles />
+        <Experience full />
+      </Section>
+      <Section title="Skills">
+        <Skills />
       </Section>
       <Section title="Education">
         <p>

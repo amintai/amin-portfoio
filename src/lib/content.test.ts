@@ -80,3 +80,23 @@ test("roles are continuous and match the resume", () => {
     ["Associate Software Engineer", "2021-08", "2023-04"],
   ]);
 });
+
+test("gives each main heading an address and lists them", () => {
+  const { html, sections } = parseEntry(
+    "n",
+    "---\ntitle: A\nsummary: B\n---\n## Cost & `limits`\n\n### Detail\n\n## Content\n\n## Content\n"
+  );
+  expect(sections).toEqual([
+    { id: "section-cost-limits", title: "Cost & limits" },
+    { id: "section-content", title: "Content" },
+    { id: "section-content-2", title: "Content" },
+  ]);
+  for (const { id } of sections) expect(html).toContain(`<h2 id="${id}"`);
+  expect(html).toContain("<code>limits</code>");
+});
+
+test("a heading with no letters still gets an address", () => {
+  expect(parseEntry("n", "---\ntitle: A\nsummary: B\n---\n## ???\n").sections).toEqual([
+    { id: "section-1", title: "???" },
+  ]);
+});

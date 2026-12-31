@@ -8,8 +8,8 @@ const description =
   "Engineering case studies from my work at Tntra: the problem, the constraints, the approach and what I contributed.";
 
 export const loader = () => ({
-  studies: readEntries("work").map(({ slug, title, summary, role, status }) => ({
-    slug, title, summary, role, status,
+  studies: readEntries("work").map(({ slug, title, summary, role, status, cover }) => ({
+    slug, title, summary, role, status, cover,
   })),
 });
 
@@ -31,7 +31,8 @@ export default function Work({ loaderData }: Route.ComponentProps) {
       <EntryList
         level={2}
         items={[
-          ...loaderData.studies.map(({ slug, title, summary, role, status }) => ({
+          ...loaderData.studies.map(({ slug, title, summary, role, status, cover }) => ({
+            cover: cover ?? undefined,
             title,
             summary,
             href: `/work/${slug}`,

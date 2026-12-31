@@ -4,6 +4,6 @@
   "icons": [{ "src": "favicon.png", "sizes": "24x24", "type": "image/png" }],
   "start_url": "/",
   "display": "browser",
-  "theme_color": "#fbfbfd",
-  "background_color": "#fbfbfd"
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff"
 }

@@ -13,5 +13,5 @@ test("the page labels where each piece was published", async () => {
     articles.filter(({ source }) => source === "Medium").length
   );
   expect(screen.getByText("Tntra · 23 Jan 2023")).toBeInTheDocument();
-  expect(screen.getByText("LinkedIn")).toBeInTheDocument();
+  expect(screen.getByText("LinkedIn · 4 Jun 2024")).toBeInTheDocument();
 });

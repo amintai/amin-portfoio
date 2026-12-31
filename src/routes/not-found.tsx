@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { PageLink } from "../components/PageLink";
 
 export const meta = () => [
   { title: "Page not found | Amin Tai" },
@@ -11,7 +11,7 @@ export default function NotFound() {
       <h1>There's nothing at this address</h1>
       <p>The page may have moved, or the link may have a typo in it.</p>
       <p>
-        <Link to="/">Go to the home page</Link>
+        <PageLink to="/">Go to the home page</PageLink>
       </p>
     </div>
   );
