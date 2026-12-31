@@ -27,12 +27,12 @@ The work was to modernize it and make it more reliable.
 
 ```text
 before
-  request → slow work → respond
+  request → work → respond
 
 after
-  request → queue it → respond
-               ↓
-         background worker
+  request → queue → respond
+              ↓
+      background worker
 ```
 
 **Make problems visible.** Background work can fail quietly, so better monitoring and observability went along with it. Deployments were automated too.
