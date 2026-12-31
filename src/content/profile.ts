@@ -14,6 +14,10 @@ export const profile: {
   links: Link[];
   /** Path of the public PDF in /public, or null to offer it by email instead. */
   resumePdf: string | null;
+  /** Kinds of work to name, such as "consulting". Empty until confirmed, which hides the question. */
+  workTypes: string[];
+  /** A sentence on remote, hybrid or relocation, or null until confirmed. */
+  workPreference: string | null;
 } = {
   name: "Amin Tai",
   title: "Principal Software Engineer",
@@ -30,4 +34,6 @@ export const profile: {
     { label: "Medium", href: "https://amintai.medium.com/" },
   ],
   resumePdf: "/amin-tai-resume.pdf",
+  workTypes: [],
+  workPreference: null,
 };

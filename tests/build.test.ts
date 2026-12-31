@@ -59,7 +59,7 @@ test("drafts appear nowhere in the built site", () => {
 
 test("the main pages are all built", () => {
   expect(publicPaths()).toEqual(
-    expect.arrayContaining(["/", "/work", "/writing", "/lab", "/about", "/resume"])
+    expect.arrayContaining(["/", "/work", "/writing", "/lab", "/about", "/resume", "/work-with-me"])
   );
 });
 

@@ -118,5 +118,6 @@ export function publicPaths(): string[] {
     "/lab",
     "/about",
     "/resume",
+    "/work-with-me",
   ];
 }

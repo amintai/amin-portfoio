@@ -11,6 +11,7 @@ export default [
   route("lab", "routes/lab.tsx"),
   route("about", "routes/about.tsx"),
   route("resume", "routes/resume.tsx"),
+  route("work-with-me", "routes/work-with-me.tsx"),
   route("sitemap.xml", "routes/sitemap.ts"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

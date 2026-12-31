@@ -151,6 +151,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <a className="contact-email" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
+        <p>
+          Considering me for a role or a project? <PageLink to="/work-with-me">Work with me</PageLink>
+        </p>
       </Section>
     </>
   );
