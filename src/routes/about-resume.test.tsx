@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { expect, test } from "vitest";
+import { roles } from "../content/experience";
 import About from "./about";
 import { ResumeAccess } from "./resume";
 
@@ -17,6 +18,15 @@ test("about lists roles, education and awards", () => {
   }
   expect(screen.getByText(/9\.3\/10/)).toBeInTheDocument();
   expect(screen.getByText(/Learner Mindset Award/)).toBeInTheDocument();
+});
+
+test("about says what each job was, not only its title", () => {
+  const Stub = createRoutesStub([{ path: "/", Component: About }]);
+  render(<Stub />);
+  for (const { title, description } of roles) {
+    expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+    expect(screen.getByText(description)).toBeInTheDocument();
+  }
 });
 
 test("without an approved PDF, the resume is available by email", () => {

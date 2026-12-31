@@ -1,6 +1,6 @@
 import type { Route } from "./+types/home";
 import { Dilemmas } from "../components/Dilemmas";
-import { Experience } from "../components/Experience";
+import { ConceptRow } from "../components/ConceptRow";
 import { EntryList } from "../components/EntryList";
 import { HeroStories } from "../components/HeroStories";
 import { Journey } from "../components/Journey";
@@ -91,8 +91,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </p>
       </Section>
 
-      <Section title="Experience" more={{ to: "/resume", label: "What I did in each role" }}>
-        <Experience />
+      <Section title="Ideas I work with" more={{ to: "/concepts", label: "All concepts explained" }}>
+        <ConceptRow />
       </Section>
 
       <Section title="Recent writing" more={{ to: "/writing", label: "All writing" }}>

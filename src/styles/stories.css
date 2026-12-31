@@ -315,6 +315,15 @@
   .item-one { animation-name: item-one; }
   .item-none { animation-name: item-none; }
 
+  /* In the home page row, a drawing rests until its card is pointed at or focused. */
+  .concept-card:not(:hover, :focus-within) svg * {
+    animation-name: none !important;
+  }
+
+  .concept-row ul {
+    scroll-behavior: smooth;
+  }
+
   /* Also held while someone is on the link, so it can't change under them. */
   .stories[data-still] *,
   .stories:has(.story-link a:is(:hover, :focus-visible)) * {
@@ -745,4 +754,11 @@
 @keyframes item-none {
   0%, 38% { opacity: 0; }
   43%, 100% { opacity: 1; }
+}
+
+/* Touch has no pointing, and a drawing that starts as the page changes is only noise. */
+@media (hover: none) {
+  .concept-card svg * {
+    animation-name: none !important;
+  }
 }

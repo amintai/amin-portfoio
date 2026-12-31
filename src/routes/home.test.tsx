@@ -1,7 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { roles } from "../content/experience";
 import { readEntries } from "../lib/content.server";
 import Home, { loader } from "./home";
 
@@ -26,7 +25,7 @@ test("introduces Amin, then guides to deeper pages in order", async () => {
     "Selected work",
     "What would you do?",
     "Me in 30 seconds",
-    "Experience",
+    "Ideas I work with",
     "Recent writing",
     "Products I've built on my own",
     "Contact",
@@ -69,15 +68,6 @@ test("shows how a stalled job is handled, in words as well as the drawing", asyn
   const figure = await screen.findByRole("figure");
   expect(within(figure).getByRole("img", { name: /Request, Queue, Processing and Complete/ })).toBeInTheDocument();
   expect(figure).toHaveTextContent(/goes back to the queue and is tried again/);
-});
-
-test("says what each job was, not only its title", async () => {
-  render(<Stub />);
-  await screen.findByRole("heading", { level: 1 });
-  for (const { title, description } of roles) {
-    expect(within(section("Experience")).getByRole("heading", { name: title })).toBeInTheDocument();
-    expect(within(section("Experience")).getByText(description)).toBeInTheDocument();
-  }
 });
 
 test("the contact section links to the work-with-me page", async () => {

@@ -16,36 +16,66 @@ The product was new too. It needed a setup that suited its size then, not the si
 
 **Start with one application.** The backend is a single application with clear walls between its parts (a modular monolith). Each part can be understood on its own, and there is only one thing to deploy and run. We can split it later if there's a real reason to.
 
-**Put a waiting line between asking and doing.** When someone asks for a report, the request is saved and joins a queue. The work then happens in the background:
+**Put a waiting line between asking and doing.** Most of the design is about two questions: how much should run at once, and what happens when something fails?
+
+<div class="steps">
 
 <figure class="flow">
 <svg viewBox="0 0 400 348" role="img" aria-label="A request is queued, then processed. Processing ends in complete or failed, or goes back to the queue for a retry.">
-  <rect class="flow-stage" x="10" y="8" width="290" height="56" rx="10" />
+  <rect data-on="queue" class="flow-stage" x="10" y="8" width="290" height="56" rx="10" />
   <text x="155" y="42" text-anchor="middle">Request</text>
-  <path class="flow-line" d="M155 65v34m-6-7 6 7 6-7" />
-  <rect class="flow-stage" x="10" y="100" width="290" height="56" rx="10" />
+  <path data-on="queue" class="flow-line" d="M155 65v34m-6-7 6 7 6-7" />
+  <rect data-on="queue quota" class="flow-stage" x="10" y="100" width="290" height="56" rx="10" />
   <text x="155" y="134" text-anchor="middle">Queued</text>
-  <path class="flow-line" d="M155 157v34m-6-7 6 7 6-7" />
-  <rect class="flow-stage" x="10" y="192" width="290" height="56" rx="10" />
+  <path data-on="quota" class="flow-line" d="M155 157v34m-6-7 6 7 6-7" />
+  <rect data-on="batches stuck" class="flow-stage" x="10" y="192" width="290" height="56" rx="10" />
   <text x="155" y="226" text-anchor="middle">Processing</text>
   <path class="flow-line" d="M77 249v34m-6-7 6 7 6-7" />
   <path class="flow-line" d="M233 249v34m-6-7 6 7 6-7" />
   <rect class="flow-stage" x="10" y="284" width="135" height="56" rx="10" />
   <text x="77.5" y="318" text-anchor="middle">Complete</text>
-  <rect class="flow-stage" x="165" y="284" width="135" height="56" rx="10" />
+  <rect data-on="retries" class="flow-stage" x="165" y="284" width="135" height="56" rx="10" />
   <text x="232.5" y="318" text-anchor="middle">Failed</text>
-  <path class="flow-line" d="M300 220h24a12 12 0 0 0 12-12v-68a12 12 0 0 0-12-12h-18" />
-  <path class="flow-line" d="m312 122-7 6 7 6" />
+  <path data-on="retries stuck" class="flow-line" d="M300 220h24a12 12 0 0 0 12-12v-68a12 12 0 0 0-12-12h-18" />
+  <path data-on="retries stuck" class="flow-line" d="m312 122-7 6 7 6" />
   <text class="flow-note" x="347" y="180">Retry</text>
 </svg>
 </figure>
 
-Most of the design is about two questions: how much should run at once, and what happens when something fails?
+<div>
 
-- **Work in small groups (bounded batches).** A small group finishes sooner, and if it fails, less is lost.
-- **Decide how much can start (quotas).** We choose how many jobs run at once, so we don't hit the limit by surprise.
-- **Try again (retries).** Some failures are temporary, so a second attempt is enough. If it still fails, the job is clearly marked as failed.
-- **Find jobs that got stuck (stale-job recovery).** A job can say it's running when it has really stopped. The system notices and picks it up again.
+<div data-step="queue">
+
+**Join the queue.** When someone asks for a report, the request is saved and joins a queue. The work then happens in the background.
+
+</div>
+
+<div data-step="quota">
+
+**Decide how much can start (quotas).** We choose how many jobs run at once, so we don't hit the limit by surprise.
+
+</div>
+
+<div data-step="batches">
+
+**Work in small groups (bounded batches).** A small group finishes sooner, and if it fails, less is lost.
+
+</div>
+
+<div data-step="retries">
+
+**Try again (retries).** Some failures are temporary, so a second attempt is enough. If it still fails, the job is clearly marked as failed.
+
+</div>
+
+<div data-step="stuck">
+
+**Find jobs that got stuck (stale-job recovery).** A job can say it's running when it has really stopped. The system notices and picks it up again.
+
+</div>
+
+</div>
+</div>
 
 ## The main trade-off
 
