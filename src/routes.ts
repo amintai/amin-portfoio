@@ -9,6 +9,7 @@ export default [
   route("writing", "routes/writing.tsx"),
   ...(readEntries("writing").length > 0 ? [route("writing/:slug", "routes/writing-entry.tsx")] : []),
   route("lab", "routes/lab.tsx"),
+  route("lab/reviewai", "routes/reviewai.tsx"),
   route("about", "routes/about.tsx"),
   route("resume", "routes/resume.tsx"),
   route("work-with-me", "routes/work-with-me.tsx"),

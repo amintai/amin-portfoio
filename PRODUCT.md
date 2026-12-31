@@ -24,7 +24,7 @@ Read on laptops during work and on phones from shared links. Content is added ov
 
 ## Capabilities and Constraints
 
-- Static pre-rendered pages: Home, Work with two case studies, Writing, Lab, About, Resume, Work with me. All routes, content and behaviour stay.
+- Static pre-rendered pages: Home, Work with two case studies, Writing, Lab with a page on ReviewAI, About, Resume, Work with me. All routes, content and behaviour stay.
 - React, React Router and Vite. No backend, CMS or heavy animation library.
 - Motion is welcome when it explains something. No particles, typing effects, glow or decorative scroll animation.
 - No skill bars, technology-logo walls, unverified statistics or generic coding illustrations.

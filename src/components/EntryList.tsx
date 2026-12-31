@@ -2,6 +2,7 @@ import type { Link as ExternalLink } from "../content/profile";
 import { Arrow } from "./Arrow";
 import { Cover } from "./Cover";
 import { EntryTitle } from "./EntryTitle";
+import { PageLink } from "./PageLink";
 
 export type ListItem = {
   title: string;
@@ -53,12 +54,23 @@ export function EntryList({ items, level, layout = "rows" }: Props) {
               {summary && <p>{summary}</p>}
               {links.length > 0 && (
                 <div className="links">
-                  {links.map((link) => (
-                    <a key={link.href} href={link.href}>
-                      {link.label}
-                      <span className="visually-hidden">, {title}</span>
-                    </a>
-                  ))}
+                  {links.map(({ label, href: to }) => {
+                    const text = (
+                      <>
+                        {label}
+                        <span className="visually-hidden">, {title}</span>
+                      </>
+                    );
+                    return to.startsWith("/") ? (
+                      <PageLink key={to} to={to}>
+                        {text}
+                      </PageLink>
+                    ) : (
+                      <a key={to} href={to}>
+                        {text}
+                      </a>
+                    );
+                  })}
                 </div>
               )}
             </div>

@@ -6,6 +6,10 @@ export const screenshots: Record<string, { src: string; alt: string }> = {
     src: "/images/reviewai.webp",
     alt: "ReviewAI showing a buy verdict for a pair of headphones, with trust and confidence scores",
   },
+  subsavvy: {
+    src: "/images/subsavvy.webp",
+    alt: "Landing page of SubSavvy, with the headline Track. Analyze. Save.",
+  },
   "video-generator": {
     src: "/images/video-generator.webp",
     alt: "Landing page of the AI short-video generator",

@@ -1,7 +1,9 @@
 import type { Route } from "./+types/home";
+import { Dilemmas } from "../components/Dilemmas";
 import { Experience } from "../components/Experience";
 import { EntryList } from "../components/EntryList";
-import { JobFlow } from "../components/JobFlow";
+import { HeroStories } from "../components/HeroStories";
+import { Journey } from "../components/Journey";
 import { PageLink } from "../components/PageLink";
 import { Section } from "../components/Section";
 import { articles } from "../content/articles";
@@ -12,22 +14,7 @@ import { readEntries } from "../lib/content.server";
 import { pageMeta, profilePageJsonLd } from "../lib/meta";
 import { mergeWriting, writingMeta } from "../lib/writing";
 
-const labPicks = ["ReviewAI", "React CopyX", "Micro-frontend federation with Vite"];
-
-const focus = [
-  {
-    title: "Architecture and system design",
-    text: "Understanding the problem first, then making deliberate trade-offs. Recently that has meant a pragmatic modular monolith for a new product.",
-  },
-  {
-    title: "Reliable cloud and async systems",
-    text: "Moving expensive work into the background, with bounded processing, retries and observability, while keeping infrastructure cost in view.",
-  },
-  {
-    title: "AI-assisted engineering",
-    text: "Spec-driven workflows that go from research to specification, plan, implementation and review. The aim is better engineering, not just more code.",
-  },
-];
+const products = ["ReviewAI", "SubSavvy", "AI video generation"];
 
 export const loader = () => {
   const studies = readEntries("work").map(({ slug, title, summary, cover }) => ({
@@ -40,7 +27,8 @@ export const loader = () => {
     studies: studies.slice(0, 2),
     // Shown only while no case study is published.
     otherWork: studies.length > 0 ? [] : shorterWork.slice(0, 2).map(({ title, summary }) => ({ title, summary })),
-    flowStudy: studies.find(({ href }) => href === "/work/geospatial-processing")?.href,
+    /** Case studies that can be linked to. */
+    published: studies.map(({ href }) => href),
     writing: mergeWriting(readEntries("writing"), articles).slice(0, 3),
   };
 };
@@ -74,7 +62,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </a>
           </div>
         </div>
-        <JobFlow study={loaderData.flowStudy} />
+        <HeroStories published={loaderData.published} />
       </div>
 
       <Section title="Selected work" more={{ to: "/work", label: "All work" }}>
@@ -85,31 +73,22 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         )}
       </Section>
 
-      <Section title="What I focus on" tinted>
-        <div className="focus">
-          {focus.map(({ title, text }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
-        </div>
+      <Section title="What would you do?" tinted>
+        <p>Three situations from my work. Pick an answer to see mine, and what it costs.</p>
+        <Dilemmas published={loaderData.published} />
       </Section>
 
-      <Section title="About me" more={{ to: "/about", label: "More about me" }}>
-        <div className="columns">
-          <p>
-            I'm Amin, an engineer in Vadodara, India. I started on the frontend, building e-commerce
-            and manufacturing products with React and Next.js. Over more than five years at Tntra my
-            work has widened from features to whole systems: architecture, background processing,
-            reliability, cloud cost, and how teams decide what to build.
-          </p>
-          <p>
-            I still write code, and I like helping other engineers get better at it. Outside work I
-            build and run <a href="https://reviewai.pro/">ReviewAI</a>, share small open-source tools,
-            and write about what I learn along the way.
-          </p>
-        </div>
+      <Section title="Me in 30 seconds" more={{ to: "/about", label: "More about me" }}>
+        <p>
+          I'm Amin, an engineer in Vadodara, India. In over five years at Tntra, my work has grown
+          from parts of a page to whole systems.
+        </p>
+        <Journey />
+        <p>
+          Outside work I design, build and run <a href="https://reviewai.pro/">ReviewAI</a> on my
+          own, which helps people decide what to buy.{" "}
+          <PageLink to="/lab/reviewai">See how it decides</PageLink> when reviews disagree.
+        </p>
       </Section>
 
       <Section title="Experience" more={{ to: "/resume", label: "What I did in each role" }}>
@@ -130,11 +109,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         />
       </Section>
 
-      <Section title="From the lab" more={{ to: "/lab", label: "Everything in the lab" }}>
+      <Section title="Products I've built on my own" more={{ to: "/lab", label: "Everything in the lab" }}>
+        <p className="section-intro">
+          One is live. The other two were never polished for production, but I learned a lot by
+          building them.
+        </p>
         <EntryList
           level={3}
           items={labItems
-            .filter(({ name }) => labPicks.includes(name))
+            .filter(({ name }) => products.includes(name))
             .map(({ name, status, summary, links, cover }) => ({
               title: name,
               cover,

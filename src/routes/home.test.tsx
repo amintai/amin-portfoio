@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { roles } from "../content/experience";
 import { readEntries } from "../lib/content.server";
 import Home, { loader } from "./home";
@@ -11,7 +11,9 @@ vi.mock("../lib/content.server", async (original) => {
   return { ...real, readEntries: vi.fn(real.readEntries) };
 });
 afterEach(() => void vi.mocked(readEntries).mockReset());
-const drawing = () => screen.getByRole("img", { name: /Three jobs/ });
+// jsdom has no IntersectionObserver.
+beforeEach(() => vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} }));
+
 const section = (name: string) => screen.getByRole("region", { name });
 
 test("introduces Amin, then guides to deeper pages in order", async () => {
@@ -22,11 +24,11 @@ test("introduces Amin, then guides to deeper pages in order", async () => {
   expect(screen.getByText("Principal Software Engineer at Tntra")).toBeInTheDocument();
   expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
     "Selected work",
-    "What I focus on",
-    "About me",
+    "What would you do?",
+    "Me in 30 seconds",
     "Experience",
     "Recent writing",
-    "From the lab",
+    "Products I've built on my own",
     "Contact",
   ]);
 });
@@ -36,7 +38,7 @@ test("stays short", async () => {
   await screen.findByRole("heading", { level: 1 });
   expect(within(section("Selected work")).getAllByRole("heading", { level: 3 })).toHaveLength(2);
   expect(within(section("Recent writing")).getAllByRole("heading", { level: 3 })).toHaveLength(3);
-  expect(within(section("From the lab")).getAllByRole("heading", { level: 3 })).toHaveLength(3);
+  expect(within(section("Products I've built on my own")).getAllByRole("heading", { level: 3 })).toHaveLength(3);
 });
 
 test("selected work links to published case studies, and so does the drawing", async () => {
@@ -68,15 +70,7 @@ test("shows how a stalled job is handled, in words as well as the drawing", asyn
   render(<Stub />);
   const figure = await screen.findByRole("figure");
   expect(within(figure).getByRole("img", { name: /Request, Queue, Processing and Complete/ })).toBeInTheDocument();
-  expect(figure).toHaveTextContent(/stalls goes back to the queue/);
-});
-
-test("replay starts the drawing again", async () => {
-  render(<Stub />);
-  const button = await screen.findByRole("button", { name: "Play again" });
-  const before = drawing();
-  fireEvent.click(button);
-  expect(drawing()).not.toBe(before);
+  expect(figure).toHaveTextContent(/goes back to the queue and is tried again/);
 });
 
 test("says what each job was, not only its title", async () => {
@@ -99,4 +93,16 @@ test("the contact section does not suggest availability that is not confirmed", 
   render(<Stub />);
   await screen.findByRole("heading", { level: 1 });
   expect(section("Contact")).not.toHaveTextContent(/role or a project/i);
+});
+
+test("is honest about which products are finished", async () => {
+  render(<Stub />);
+  await screen.findByRole("heading", { level: 1 });
+  const products = within(section("Products I've built on my own"));
+  expect(products.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+    "ReviewAI",
+    "SubSavvy",
+    "AI video generation",
+  ]);
+  expect(products.getAllByText(/never polished for production/)).toHaveLength(3);
 });

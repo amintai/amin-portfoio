@@ -17,7 +17,18 @@ export const labItems: LabItem[] = [
     status: "Active",
     summary:
       "Compares signals from Amazon reviews, Reddit and YouTube to help people decide whether to buy something. I design, build and run it on my own.",
-    links: [{ label: "reviewai.pro", href: "https://reviewai.pro/" }],
+    links: [
+      { label: "reviewai.pro", href: "https://reviewai.pro/" },
+      { label: "How it decides", href: "/lab/reviewai" },
+    ],
+  },
+  {
+    name: "SubSavvy",
+    cover: "subsavvy",
+    status: "Experiment",
+    summary:
+      "Tracks subscriptions: what each one costs, when it renews and where the money goes. Built with Next.js and Supabase on an open-source starter. A prototype, never polished for production.",
+    links: [{ label: "Demo", href: "https://subsavvy.vercel.app/" }],
   },
   {
     name: "React CopyX",
@@ -59,7 +70,7 @@ export const labItems: LabItem[] = [
     cover: "video-generator",
     status: "Experiment",
     summary:
-      "A solo SaaS experiment that assembles short videos from generated scripts, voiceovers and captions, with a credit model.",
+      "Assembles short videos from generated scripts, voiceovers and captions, with a credit model. A prototype, never polished for production.",
     links: [
       { label: "Demo", href: "https://short-video-generator-ai-ebon.vercel.app/" },
       { label: "Source", href: "https://github.com/amintai/short-video-generator-ai" },
