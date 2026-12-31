@@ -27,3 +27,11 @@ yarn-error.log*
 
 Server/node_modules
 Server/config.js
+# package manager and tools
+.yarn/
+.pnp.*
+.playwright-mcp/
+
+# generated
+.react-router/
+.superpowers/
