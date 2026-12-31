@@ -1,13 +1,14 @@
-import { defineConfig } from "vitest/config";
+import { reactRouter } from "@react-router/dev/vite";
 import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react()],
+  // React Router's plugin only works for real builds, so tests use the plain React one.
+  plugins: [process.env.VITEST ? react() : reactRouter()],
   server: { port: 3000 },
-  // Same output folder as Create React App, so hosting settings keep working.
-  build: { outDir: "build" },
   test: {
     environment: "jsdom",
-    setupFiles: "./src/setupTests.js",
+    setupFiles: "./src/setupTests.ts",
+    include: ["src/**/*.test.{ts,tsx}"],
   },
 });
