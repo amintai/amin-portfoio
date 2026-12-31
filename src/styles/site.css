@@ -1135,6 +1135,27 @@ a:hover > .arrow-left {
   margin-top: 0.45rem;
 }
 
+/* Small on purpose: two products side by side, even on phones. */
+.prototypes {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.prototypes .cards {
+  grid-template-columns: repeat(2, minmax(0, 17rem));
+  gap: 1.25rem;
+}
+
+.prototypes h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.prototypes .row-title {
+  margin-top: 0.8rem;
+}
+
 .card > .arrow {
   display: none;
 }

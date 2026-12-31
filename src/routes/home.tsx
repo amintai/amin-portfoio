@@ -14,7 +14,18 @@ import { readEntries } from "../lib/content.server";
 import { pageMeta, profilePageJsonLd } from "../lib/meta";
 import { mergeWriting, writingMeta } from "../lib/writing";
 
-const products = ["ReviewAI", "SubSavvy", "AI video generation"];
+/** A product from the lab. A shorter summary leaves the details to the lab page. */
+const product = (name: string, summary?: string) => {
+  const item = labItems.find((lab) => lab.name === name)!;
+  return {
+    title: item.name,
+    cover: item.cover,
+    summary: summary ?? item.summary,
+    lesson: summary ? undefined : item.lesson,
+    links: item.links,
+    meta: [item.status],
+  };
+};
 
 export const loader = () => {
   const studies = readEntries("work").map(({ slug, title, summary, cover }) => ({
@@ -111,22 +122,20 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       <Section title="Products I've built on my own" more={{ to: "/lab", label: "Everything in the lab" }}>
         <p className="section-intro">
-          One is live, and the other two were never polished for production. Each one taught me
-          something.
+          ReviewAI is live. The other two are prototypes I never polished for production. What went
+          wrong, and what I did about it, is in <PageLink to="/lab">the lab</PageLink>.
         </p>
-        <EntryList
-          level={3}
-          items={labItems
-            .filter(({ name }) => products.includes(name))
-            .map(({ name, status, summary, links, cover, lesson }) => ({
-              title: name,
-              cover,
-              summary,
-              links,
-              lesson,
-              meta: [status],
-            }))}
-        />
+        <EntryList level={3} items={[product("ReviewAI")]} />
+        <div className="prototypes">
+          <EntryList
+            level={3}
+            layout="cards"
+            items={[
+              product("SubSavvy", "Shows what your subscriptions cost and when they renew."),
+              product("AI video generation", "Turns a script into a short video with a voice and captions."),
+            ]}
+          />
+        </div>
       </Section>
 
       <Section title="Contact">
