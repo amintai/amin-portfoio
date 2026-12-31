@@ -81,5 +81,7 @@ export function publicPaths(): string[] {
     "/writing",
     ...readEntries("writing").map(({ slug }) => `/writing/${slug}`),
     "/lab",
+    "/about",
+    "/resume",
   ];
 }
