@@ -1,6 +1,6 @@
 ---
 title: Modernizing a system already in use
-summary: What I learned improving an existing workflow product in steps, and deciding what should and shouldn't move to the background.
+summary: How I helped improve a product people relied on, one step at a time, and how we decided what users should and shouldn't wait for.
 cover: approval
 role: Technical leadership and full-stack engineering
 status: Contributed to an existing product
@@ -8,17 +8,17 @@ status: Contributed to an existing product
 
 ## The problem
 
-This was an existing product for regulatory work, with quality checks and approvals built into its workflows. It needed modernizing, but the business depended on it and had to keep running while it changed.
+This was an existing product for regulatory work, where quality checks and approvals are part of every process. It needed modernizing, but the business depended on it. It had to keep running while we changed it.
 
-Some requests also did heavy work before they could respond, so people waited for things they didn't need to wait for.
+Some pages were also slow for a simple reason. They finished every task before replying, so people waited for things they didn't need to wait for.
 
 ## Approach
 
-**Upgrade in steps.** The work covered framework upgrades on the frontend and changes to the services behind it, rather than a rewrite.
+**Upgrade in steps.** We upgraded the frontend frameworks and changed the services behind them bit by bit. We didn't start again from zero.
 
-**Keep quality checks as a gate.** Checks and approvals have to be passed before work moves on.
+**Keep the quality checks.** Work can't move forward until its checks and approvals are passed.
 
-**Move slow work to the background.** Work such as sending email moved out of the request:
+**Move slow work to the background.** Sending an email, for example, no longer holds up the reply:
 
 <figure class="flow">
 <svg viewBox="0 0 400 324" role="img" aria-label="Before: a request did the work, then responded. After: a request is added to a queue and responds, while a background worker takes jobs from the queue.">
@@ -46,20 +46,20 @@ Some requests also did heavy work before they could respond, so people waited fo
 </svg>
 </figure>
 
-**Make problems visible.** Background work can fail quietly, so better monitoring went along with it. Deployments were automated too.
+**Make problems easy to see.** Work in the background can fail without anyone noticing, so we improved the monitoring at the same time. We also automated deployments.
 
 ## The main trade-off
 
-Not everything belongs in the background. Email notifications could move there because nobody needs to wait for them. Validation the business depends on stayed in the main workflow, where a failure stops the process straight away.
+Not everything belongs in the background. Nobody needs to wait for an email, so that could move. The checks the business depends on stayed where they were, so a failed check still stops the process straight away.
 
-Moving work out of the request removes waiting, but it also removes the immediate error. A notification can now fail after the user has moved on, so it needs reliable retries and someone able to see that it failed.
+There is a downside. When work happens later, its errors happen later too. An email can fail after the person has left the page. So the system has to try again, and someone has to be able to see that it failed.
 
 ## What I learned
 
-- **Modernizing doesn't have to mean rewriting.** Small steps, each based on evidence of a real problem, can improve the architecture while the business carries on.
-- **Ask who is waiting, and for what.** That is a useful first test of whether something should run in the background.
-- **Background work needs its own care.** Retries and monitoring are part of the job, not extras.
+- **Modernizing doesn't have to mean rewriting.** Small steps can improve a system while the business carries on, as long as each one fixes a real problem.
+- **Ask who is waiting, and for what.** It's a good first test of whether something can happen in the background.
+- **Background work needs its own care.** Trying again and keeping watch are part of the job, not extras.
 
 ## My part
 
-I worked on this as a technical lead and as an engineer: framework upgrades, workflow and quality-control changes, background processing, deployment automation and troubleshooting. It was team work on an existing product, not something I built alone.
+I worked on this as a technical lead and as an engineer. I helped with framework upgrades, changes to workflows and quality checks, background work, automated deployments and fixing problems. It was team work on an existing product, not something I built alone.

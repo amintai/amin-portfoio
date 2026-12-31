@@ -1,6 +1,6 @@
 ---
 title: Processing geospatial data within limits
-summary: What I learned designing background processing for a new product, where adding more infrastructure was not the first answer.
+summary: How I designed a system for slow, heavy work on map data, and why adding more servers wasn't the first answer.
 cover: land
 role: Architecture and technical direction
 status: Ongoing
@@ -8,15 +8,15 @@ status: Ongoing
 
 ## The problem
 
-A new product needed to turn geospatial data into environmental assessments. That processing takes too long to finish inside a web request, and there are limits on how much can run at once.
+A new product needed to turn geospatial data, such as maps and satellite images, into reports about the environment. Preparing a report takes too long for someone to sit and wait while the page loads. There is also a limit on how many can be prepared at once.
 
-It was also an early product, so the infrastructure had to suit what it was then, not what it might become.
+The product was new too. It needed a setup that suited its size then, not the size it might reach one day.
 
 ## Approach
 
-**One application first.** The backend is a modular monolith: one deployable application with clear internal boundaries. The parts can be reasoned about separately, without paying for a distributed system before there is a reason to have one.
+**Start with one application.** The backend is a single application with clear walls between its parts (a modular monolith). Each part can be understood on its own, and there is only one thing to deploy and run. We can split it later if there's a real reason to.
 
-**A queue between asking and computing.** A request is recorded and queued, then processed in the background:
+**Put a waiting line between asking and doing.** When someone asks for a report, the request is saved and joins a queue. The work then happens in the background:
 
 <figure class="flow">
 <svg viewBox="0 0 400 348" role="img" aria-label="A request is queued, then processed. Processing ends in complete or failed, or goes back to the queue for a retry.">
@@ -40,27 +40,27 @@ It was also an early product, so the infrastructure had to suit what it was then
 </svg>
 </figure>
 
-Most of the design is about limits and failure:
+Most of the design is about two questions: how much should run at once, and what happens when something fails?
 
-- **Bounded batches** keep any single run small enough to finish, or to fail cheaply.
-- **Quota controls** decide how much work starts, instead of finding the limit by hitting it.
-- **Retries** handle temporary failures, and a visible failed state handles the rest.
-- **Stale-job recovery** finds work that says it is processing but has stopped making progress.
+- **Work in small groups (bounded batches).** A small group finishes sooner, and if it fails, less is lost.
+- **Decide how much can start (quotas).** We choose how many jobs run at once, so we don't hit the limit by surprise.
+- **Try again (retries).** Some failures are temporary, so a second attempt is enough. If it still fails, the job is clearly marked as failed.
+- **Find jobs that got stuck (stale-job recovery).** A job can say it's running when it has really stopped. The system notices and picks it up again.
 
 ## The main trade-off
 
-Fresher data means more processing, and processing is limited by both capacity and cost. Adding compute everywhere is one way to deal with that. We chose to be selective about the work instead: different data is refreshed at different intervals, and work runs in bounded amounts.
+Keeping every result fresh means doing the work more often. That costs money, and there's a limit on how much can run. We could have added more computing power everywhere. Instead, we chose which work was worth doing: some data is refreshed often, some less often, and only so much runs at a time.
 
-The cost of that choice is that some results are older than others, and the refresh and recovery rules need looking after too.
+The downside is that some results are older than others. The rules for refreshing and recovering also need looking after.
 
 ## What I learned
 
-- **Understand the workload before scaling it.** What has to run, how often, and what happens when it fails? The answers can change the design more than extra infrastructure would.
-- **Decide how fresh is fresh enough.** It is as much a product question as a technical one.
-- **Design recovery early.** Long-running work will stall at some point, so the system needs a way to notice and carry on.
+- **Understand the work before adding servers.** What has to run, how often, and what happens when it fails? The answers can change the design more than extra servers would.
+- **Ask how fresh is fresh enough.** That's a question for the people who use the product, as much as for engineers.
+- **Plan for stuck jobs early.** Long-running work will stop halfway at some point. The system needs a way to notice and carry on.
 
 ## My part
 
-I guide the architecture and technology choices, and led the move to the queue-driven design above. I also coordinate technical direction across frontend, backend, AI and cloud. On the Java and Spring Boot side, my part is architecture and team delivery.
+I guide the architecture and technology choices, and I led the move to the queue design above. I also keep the technical direction joined up across frontend, backend, AI and cloud. On the Java and Spring Boot side, my part is architecture and team delivery.
 
 The work is ongoing, so there are no results to report here.

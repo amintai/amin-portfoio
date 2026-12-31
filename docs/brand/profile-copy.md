@@ -13,11 +13,11 @@ Principal Software Engineer at Tntra | Software architecture, cloud-native syste
 **About**
 
 ```text
-I build software, design systems, and help teams make better engineering decisions.
+I design systems that keep working when something fails, and I still write the code.
 
 I started in frontend, building e-commerce and manufacturing products with React and Next.js. Over 5+ years at Tntra my work has widened from features to whole systems: architecture, background processing, reliability, cloud cost, and how teams decide what to build.
 
-Recently that has meant guiding the architecture of an environmental intelligence platform, and modernising a regulatory product through framework upgrades, asynchronous processing and better observability. I still write code.
+Recently that has meant guiding the architecture of an environmental intelligence platform, and modernising a regulatory product through framework upgrades, asynchronous processing and better observability.
 
 Outside work I build ReviewAI, which compares Amazon, Reddit and YouTube signals to help people decide what to buy, and React CopyX, a small open-source clipboard library.
 
@@ -47,7 +47,7 @@ Principal Software Engineer at Tntra. Architecture, full-stack products and AI-a
 
 Principal Software Engineer at Tntra, in Vadodara, India.
 
-I build software, design systems, and help teams make better engineering decisions.
+I design systems that keep working when something fails, and I still write the code.
 
 **Things I've built**
 

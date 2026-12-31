@@ -25,7 +25,7 @@ export const profile: {
   location: "Vadodara, Gujarat, India",
   headline: "Build what matters. Keep complexity intentional.",
   summary:
-    "I build software, design systems, and help teams make better engineering decisions.",
+    "I design systems that keep working when something fails, and I still write the code.",
   email: "amintai157@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/amintai/" },

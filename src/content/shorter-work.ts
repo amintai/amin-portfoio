@@ -3,14 +3,14 @@ export const shorterWork: { title: string; summary: string; role: string; status
   {
     title: "Video platform",
     summary:
-      "A product for video and social interaction, with authentication and authorization, a Next.js frontend, a Node.js and TypeScript backend, PostgreSQL, and deployment on AWS.",
+      "A product for video and social features. I worked across it, including sign-in and permissions. Built with Next.js, Node.js, TypeScript and PostgreSQL, and hosted on AWS.",
     role: "Full-stack engineering",
     status: "Contributed",
   },
   {
     title: "Business estimation platform",
     summary:
-      "An internal product for estimating projects and tracking costs, revenue and margins. I worked across the application architecture, React and Node.js code, MongoDB, CI/CD and deployment.",
+      "An internal product for estimating projects and tracking costs, revenue and margins. I worked on its architecture, its React and Node.js code, its MongoDB database and its automated releases.",
     role: "Architecture and full-stack engineering",
     status: "Contributed",
   },
