@@ -1,4 +1,5 @@
 import { skills } from "../content/experience";
+import { TechNames } from "./TechNames";
 
 export function Skills() {
   return (
@@ -6,7 +7,9 @@ export function Skills() {
       {skills.map(({ area, items }) => (
         <div className="row" key={area}>
           <dt>{area}</dt>
-          <dd>{items}</dd>
+          <dd>
+            <TechNames text={items} />
+          </dd>
         </div>
       ))}
     </dl>
