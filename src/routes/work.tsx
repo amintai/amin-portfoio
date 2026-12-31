@@ -24,8 +24,8 @@ export default function Work({ loaderData }: Route.ComponentProps) {
       <div className="page-head">
         <h1>Work</h1>
         <p>
-          What I've worked on at Tntra, described without naming clients. The first two are written
-          up as case studies.
+          What I've worked on at Tntra, described without naming clients. Linked titles are full
+          case studies.
         </p>
       </div>
       <EntryList

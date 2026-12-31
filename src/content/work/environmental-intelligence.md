@@ -7,7 +7,7 @@ status: Ongoing
 
 ## Context
 
-The product assesses the environmental health of land. It covers 12 categories of assessment and depends on processing geospatial data.
+The platform supports 12 land-health assessments and environmental monitoring, and depends on processing geospatial data.
 
 It is a greenfield product, so the work began with defining the architecture of a first version and choosing the technology for it.
 
@@ -50,4 +50,4 @@ I guide the architecture and technology choices, and led the consolidation of as
 
 ## Status
 
-The platform is still being built. Observability, reliability and scaling work continues, and I'll describe results once there are results to describe.
+The work is ongoing, so there are no results to report here yet.

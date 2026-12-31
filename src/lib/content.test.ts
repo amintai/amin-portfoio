@@ -28,6 +28,12 @@ test("rejects a date that is not YYYY-MM-DD", () => {
   expect(() => parseEntry("n", "---\ntitle: A\nsummary: B\ndate: March 2026\n---\n")).toThrow(/date/);
 });
 
+test("rejects a date that does not exist", () => {
+  for (const date of ["2026-13-45", "2026-02-30"]) {
+    expect(() => parseEntry("n", `---\ntitle: A\nsummary: B\ndate: ${date}\n---\n`)).toThrow(/^n: .*date/);
+  }
+});
+
 test("rejects a file without front matter", () => {
   expect(() => parseEntry("bare", "# Just text")).toThrow(/bare.*front matter/);
 });
@@ -59,11 +65,11 @@ test("a missing or empty folder gives no entries", () => {
 });
 
 test("the published content is valid", () => {
-  expect(readEntries("work").map((e) => e.slug).sort()).toEqual([
-    "environmental-intelligence",
-    "regulatory-intelligence",
-  ]);
-  expect(publicPaths()).toContain("/");
+  const slugs = readEntries("work").map((e) => e.slug);
+  expect(slugs).toEqual(
+    expect.arrayContaining(["environmental-intelligence", "regulatory-intelligence"])
+  );
+  expect(publicPaths()).toEqual(expect.arrayContaining(["/", ...slugs.map((s) => `/work/${s}`)]));
 });
 
 test("roles are continuous and match the resume", () => {

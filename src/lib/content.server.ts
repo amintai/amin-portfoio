@@ -17,6 +17,13 @@ export type Entry = {
 const required = ["title", "summary"];
 const optionalText = ["date", "status", "role"];
 
+/** Checks the calendar too: JavaScript would quietly turn 2026-02-30 into 2 March. */
+function isRealDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
 /** Turns one Markdown file into an entry. Throws an error naming the file and field when it is invalid. */
 export function parseEntry(slug: string, source: string): Entry {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/.exec(source);
@@ -43,8 +50,8 @@ export function parseEntry(slug: string, source: string): Entry {
 
   const text = (name: string) => (fields[name] as string | undefined) ?? null;
   const date = text("date");
-  if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error(`${slug}: "date" must look like 2026-12-31`);
+  if (date && !isRealDate(date)) {
+    throw new Error(`${slug}: "date" must be a real date written like 2026-12-31`);
   }
 
   return {

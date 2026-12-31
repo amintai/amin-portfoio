@@ -28,6 +28,8 @@ yarn preview      # serves the built site
 | Case studies | a Markdown file in `src/content/work/` |
 | Notes | a Markdown file in `src/content/writing/` |
 
+Changing a role title or date also means updating the test in `src/lib/content.test.ts`, which guards them against accidental edits.
+
 If the site address changes, update `public/robots.txt` too. The build test fails if they differ.
 
 A Markdown file starts with its details. The file name becomes the address, so `my-note.md` is served at `/writing/my-note`.

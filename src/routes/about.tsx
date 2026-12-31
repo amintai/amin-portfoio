@@ -18,15 +18,13 @@ export default function About() {
       <div className="prose">
         <p>
           I'm Amin, a Principal Software Engineer at Tntra in Vadodara, India. I joined in August
-          2021, straight after my degree, and began with the frontend: e-commerce sites in
-          Next.js, and screens and shared components for a manufacturing ERP.
+          2021, straight after my degree. My earlier work was on the frontend: e-commerce sites in
+          Next.js, and workflows and shared components for a manufacturing ERP.
         </p>
         <p>
-          That work teaches you to look closely at one feature. As my roles changed, so did the
-          questions. As an L2 engineer I led frontend work, reviewed code and mentored other
-          engineers, and I had to think about how a team builds things, not only how I do. As a
-          technical lead I was choosing the architecture for a new product and modernizing an
-          existing one.
+          The scope grew with each role. As an L2 engineer I led frontend work, designed reusable
+          components, reviewed code and mentored other engineers. As a technical lead I defined the
+          architecture for a new product and helped modernize an existing one.
         </p>
         <p>
           Now my work covers frontend, backend, data, AI and infrastructure. A lot of it is about

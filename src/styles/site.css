@@ -284,6 +284,21 @@ a:hover {
 
 .prose {
   margin-top: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 0.9rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
 }
 
 .prose > * + * {
