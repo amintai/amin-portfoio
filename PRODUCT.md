@@ -42,8 +42,9 @@ Read on laptops during work and on phones from shared links. Content is added ov
 
 - Case studies: `src/content/work/`. Roles, education and awards: `src/content/experience.ts`.
 - Job details beyond the resume come from Amin's public LinkedIn profile. Titles and dates follow the resume.
+- Portrait: `public/images/amin-tai.webp`, supplied by Amin.
 - Independent work: `src/content/lab.ts`. Articles: `src/content/articles.ts`. Resume: `public/amin-tai-resume.pdf`.
-- Absent, never to be fabricated: a photo of Amin, screenshots of client work, trade-offs and lessons for the case studies, measured outcomes.
+- Absent, never to be fabricated: screenshots of client work, trade-offs and lessons for the case studies, measured outcomes.
 
 ## Product Principles
 
