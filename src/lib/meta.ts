@@ -22,6 +22,7 @@ export function profilePageJsonLd(path: string) {
       "@id": `${SITE_URL}/#person`,
       name: profile.name,
       url: SITE_URL,
+      image: new URL(profile.photo.src, SITE_URL).href,
       jobTitle: profile.title,
       worksFor: { "@type": "Organization", name: profile.employer },
       address: { "@type": "PostalAddress", addressLocality: locality, addressRegion: region, addressCountry: "IN" },

@@ -106,6 +106,7 @@ test.each(["/", "/about"])("%s describes Amin as structured data", (path) => {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: profile.name,
+      image: new URL(profile.photo.src, SITE_URL).href,
       jobTitle: profile.title,
       worksFor: { "@type": "Organization", name: profile.employer },
       address: { "@type": "PostalAddress", addressLocality: "Vadodara", addressRegion: "Gujarat", addressCountry: "IN" },
@@ -138,6 +139,11 @@ test("llms.txt states the facts and links only real pages", () => {
     .map((url) => url.pathname);
   expect(paths).toContain("/work-with-me");
   expect(publicPaths()).toEqual(expect.arrayContaining(paths));
+});
+
+test("the portrait is on the about page and in the build", () => {
+  expect(readPage("/about")).toContain(`src="${profile.photo.src}"`);
+  expect(readFileSync(join("build/client", profile.photo.src)).length).toBeLessThan(150_000);
 });
 
 test("the sharing image is a 1200 by 630 PNG", () => {

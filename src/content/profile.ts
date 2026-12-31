@@ -11,6 +11,8 @@ export const profile: {
   headline: string;
   summary: string;
   email: string;
+  /** A square portrait in /public, shown as a circle. */
+  photo: { src: string; alt: string };
   links: Link[];
   /** Path of the public PDF in /public, or null to offer it by email instead. */
   resumePdf: string | null;
@@ -27,6 +29,7 @@ export const profile: {
   summary:
     "I design systems that keep working when something fails, and I still write the code.",
   email: "amintai157@gmail.com",
+  photo: { src: "/images/amin-tai.webp", alt: "Amin Tai, smiling, in sunglasses and a dark jacket" },
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/amintai/" },
     { label: "GitHub", href: "https://github.com/amintai" },

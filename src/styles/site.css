@@ -1210,6 +1210,35 @@ a:hover > .arrow-left {
   margin-top: 1.5rem;
 }
 
+/* The portrait sits above the text on phones and beside it on wider screens. */
+.about-intro {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.portrait {
+  display: block;
+  width: 9rem;
+  height: auto;
+  border-radius: 50%;
+  background: var(--tint);
+}
+
+@media (min-width: 48rem) {
+  .about-intro {
+    grid-template-columns: minmax(0, var(--read)) clamp(11rem, 22vw, 16rem);
+    justify-content: space-between;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .portrait {
+    order: 1;
+    width: 100%;
+  }
+}
+
 .prose table {
   display: block;
   overflow-x: auto;
