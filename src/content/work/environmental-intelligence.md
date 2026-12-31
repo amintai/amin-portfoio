@@ -1,6 +1,7 @@
 ---
 title: Environmental Intelligence Platform
 summary: Architecture for a new product that turns geospatial data into land-health assessments, using background processing with deliberate limits.
+draft: true
 cover: land
 role: Architecture and technical direction
 status: Ongoing

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { shorterWork } from "../content/shorter-work";
 import { readEntries } from "../lib/content.server";
 import Work, { loader as workLoader } from "./work";
@@ -10,6 +10,24 @@ const Stub = createRoutesStub([
   { path: "/work", Component: Work as never, loader: workLoader as never },
   { path: "/work/:slug", Component: WorkEntry as never, loader: entryLoader as never },
 ]);
+
+// These cover the case study pages whether or not the current ones are published.
+vi.stubEnv("SHOW_DRAFTS", "1");
+beforeEach(() => void vi.stubEnv("SHOW_DRAFTS", "1"));
+
+test("with no published case study, work still lists the rest and promises no case studies", async () => {
+  vi.stubEnv("SHOW_DRAFTS", "");
+  render(<Stub initialEntries={["/work"]} />);
+  expect(await screen.findAllByRole("listitem")).toHaveLength(shorterWork.length);
+  expect(screen.queryByText(/case stud/i)).toBeNull();
+});
+
+test("a draft case study is a 404", () => {
+  vi.stubEnv("SHOW_DRAFTS", "");
+  expect(() => entryLoader({ params: { slug: "environmental-intelligence" } } as never)).toThrow(
+    expect.objectContaining({ init: expect.objectContaining({ status: 404 }) })
+  );
+});
 
 test("work links to both case studies", async () => {
   render(<Stub initialEntries={["/work"]} />);

@@ -2,7 +2,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { roles } from "../content/experience";
 import { parseEntry, publicPaths, readEntries } from "./content.server";
 
@@ -59,6 +59,15 @@ test("excludes drafts and sorts newest first", () => {
   expect(readEntries("writing", dir).map((e) => e.slug)).toEqual(["new", "old"]);
 });
 
+test("shows drafts on request, but never in a production build", () => {
+  const dir = folder({ "hidden.md": "---\ntitle: Hidden\nsummary: S\ndraft: true\n---\n" });
+  vi.stubEnv("SHOW_DRAFTS", "1");
+  expect(readEntries("writing", dir)).toHaveLength(1);
+  vi.stubEnv("NODE_ENV", "production");
+  expect(readEntries("writing", dir)).toEqual([]);
+  vi.unstubAllEnvs();
+});
+
 test("a missing or empty folder gives no entries", () => {
   expect(readEntries("writing", folder({}))).toEqual([]);
   expect(readEntries("writing", "/does/not/exist")).toEqual([]);
@@ -66,9 +75,6 @@ test("a missing or empty folder gives no entries", () => {
 
 test("the published content is valid", () => {
   const slugs = readEntries("work").map((e) => e.slug);
-  expect(slugs).toEqual(
-    expect.arrayContaining(["environmental-intelligence", "regulatory-intelligence"])
-  );
   expect(publicPaths()).toEqual(expect.arrayContaining(["/", ...slugs.map((s) => `/work/${s}`)]));
 });
 

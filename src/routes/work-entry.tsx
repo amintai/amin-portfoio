@@ -1,5 +1,4 @@
-import { data } from "react-router";
-import type { Route } from "./+types/work-entry";
+import { data, useLoaderData, type LoaderFunctionArgs, type MetaArgs } from "react-router";
 import { Arrow } from "../components/Arrow";
 import { Contents } from "../components/Contents";
 import { EntryTitle, titleTransition } from "../components/EntryTitle";
@@ -8,7 +7,7 @@ import { Prose } from "../components/Prose";
 import { readEntries } from "../lib/content.server";
 import { pageMeta } from "../lib/meta";
 
-export function loader({ params }: Route.LoaderArgs) {
+export function loader({ params }: LoaderFunctionArgs) {
   const entries = readEntries("work");
   const index = entries.findIndex(({ slug }) => slug === params.slug);
   if (index === -1) throw data(null, { status: 404 });
@@ -16,7 +15,7 @@ export function loader({ params }: Route.LoaderArgs) {
   return { entry: entries[index], next: entries.length > 1 ? { slug, title } : null };
 }
 
-export const meta = ({ loaderData }: Route.MetaArgs) =>
+export const meta = ({ loaderData }: MetaArgs<typeof loader>) =>
   loaderData
     ? pageMeta({
         title: loaderData.entry.title,
@@ -25,7 +24,8 @@ export const meta = ({ loaderData }: Route.MetaArgs) =>
       })
     : [{ title: "Page not found | Amin Tai" }];
 
-export default function WorkEntry({ loaderData: { entry, next } }: Route.ComponentProps) {
+export default function WorkEntry() {
+  const { entry, next } = useLoaderData<typeof loader>();
   return (
     <article>
       <div className="page-head">

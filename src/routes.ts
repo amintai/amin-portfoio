@@ -4,9 +4,9 @@ import { readEntries } from "./lib/content.server";
 export default [
   index("routes/home.tsx"),
   route("work", "routes/work.tsx"),
-  route("work/:slug", "routes/work-entry.tsx"),
+  // The build rejects a page that has nothing to render, so these wait for the first published entry.
+  ...(readEntries("work").length > 0 ? [route("work/:slug", "routes/work-entry.tsx")] : []),
   route("writing", "routes/writing.tsx"),
-  // The build rejects a page that has nothing to render, so this waits for the first published note.
   ...(readEntries("writing").length > 0 ? [route("writing/:slug", "routes/writing-entry.tsx")] : []),
   route("lab", "routes/lab.tsx"),
   route("about", "routes/about.tsx"),

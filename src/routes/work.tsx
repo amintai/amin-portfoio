@@ -5,7 +5,7 @@ import { readEntries } from "../lib/content.server";
 import { pageMeta } from "../lib/meta";
 
 const description =
-  "Engineering case studies from my work at Tntra: the problem, the constraints, the approach and what I contributed.";
+  "Engineering work at Tntra, described without naming clients: what each product is and what I contributed.";
 
 export const loader = () => ({
   studies: readEntries("work").map(({ slug, title, summary, role, status, cover }) => ({
@@ -24,8 +24,8 @@ export default function Work({ loaderData }: Route.ComponentProps) {
       <div className="page-head">
         <h1>Work</h1>
         <p>
-          What I've worked on at Tntra, described without naming clients. Linked titles are full
-          case studies.
+          What I've worked on at Tntra, described without naming clients.
+          {loaderData.studies.length > 0 && " Linked titles are full case studies."}
         </p>
       </div>
       <EntryList
