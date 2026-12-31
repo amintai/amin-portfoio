@@ -65,7 +65,8 @@ export default function Concepts({ loaderData }: Route.ComponentProps) {
               <div>
                 <h3 id={`${concept.id}-name`}>{concept.name}</h3>
                 <p className="meta">{concept.known}</p>
-                <p className="concept-idea">{concept.caption}</p>
+                <p className="concept-idea">{concept.comparison}</p>
+                <p>{concept.caption}</p>
                 <dl>
                   {steps.map(([label, key]) => (
                     <div key={key}>

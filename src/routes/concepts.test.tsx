@@ -33,10 +33,10 @@ afterEach(() => vi.unstubAllGlobals());
 test("explains every concept and links to it from the index", async () => {
   await show([]);
   const index = within(screen.getByRole("navigation", { name: "Concepts on this page" }));
-  for (const { id, name, known, situation, problem, fix, cost, description } of concepts) {
+  for (const { id, name, comparison, caption, known, situation, problem, fix, cost, description } of concepts) {
     const article = screen.getByRole("article", { name });
     expect(article).toHaveAttribute("id", id);
-    for (const text of [known, situation, problem, fix, cost]) expect(article).toHaveTextContent(text);
+    for (const text of [comparison, caption, known, situation, problem, fix, cost]) expect(article).toHaveTextContent(text);
     expect(within(article).getByRole("img", { name: description })).toBeInTheDocument();
     expect(index.getByRole("link", { name })).toHaveAttribute("href", `#${id}`);
   }

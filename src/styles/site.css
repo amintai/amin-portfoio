@@ -784,6 +784,10 @@ a:hover > .arrow-left {
   font-size: 1.1rem;
 }
 
+.concept-idea + p {
+  margin-top: 0.6rem;
+}
+
 .concept dl {
   margin-top: 1.25rem;
 }

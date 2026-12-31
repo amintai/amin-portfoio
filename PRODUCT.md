@@ -35,6 +35,7 @@ Read on laptops during work and on phones from shared links. Content is added ov
 
 - Name and title: Amin Tai, Principal Software Engineer.
 - Line: "Build what matters. Keep complexity intentional."
+- Plain words first, then the technical name in brackets if it helps. Explain an idea with something from everyday life before the software version. The resume keeps its industry terms.
 - Voice: first person, concrete, curious, confident but humble, occasionally playful. A real engineer, not a marketing department.
 
 ## Evidence on Hand

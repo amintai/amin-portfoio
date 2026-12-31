@@ -23,6 +23,8 @@ export type Concept = {
   /** Also the address of its place on the page, /concepts#id. */
   id: ConceptId;
   name: string;
+  /** The same idea in everyday life. */
+  comparison: string;
   /** The idea in one sentence. */
   caption: string;
   /** What the drawing shows, for people who can't see it. */
@@ -47,6 +49,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "stalled-job",
         name: "A stalled job recovers",
+        comparison: "If a courier goes quiet for too long, the shop sends the parcel again.",
         caption: "A job that stops making progress goes back to the queue and is tried again.",
         description:
           "Three jobs move through Request, Queue, Processing and Complete. One stalls while processing, returns to the queue and then completes.",
@@ -60,6 +63,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "asked-twice",
         name: "Asked twice, done once",
+        comparison: "If a friend has already ordered the pizza, you don't order the same one again.",
         caption: "A second request for the same work is turned away while the first is running.",
         description:
           "Two people ask for the same thing. The first request runs and gives one result. The second is told it's already running.",
@@ -73,6 +77,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "failing-service",
         name: "Stop calling a failing service",
+        comparison: "If a shop doesn't answer three times, you stop ringing and try again later.",
         caption: "After repeated failures, calls pause. One test call decides when to start again.",
         description:
           "Two calls to a service fail. A switch opens and the next call is stopped early. Later a test call gets through, and the switch stays closed.",
@@ -85,6 +90,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "last-item",
         name: "Two buyers, one item left",
+        comparison: "Two people want the last ticket. The counter serves one person at a time, so it's sold once.",
         caption: "One buyer is handled at a time, so the last item is sold only once.",
         description:
           "Two buyers reach for the last item together. One goes first and gets it. The other waits a moment, then is told it's sold out.",
@@ -97,6 +103,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "data-coverage",
         name: "Honest data coverage",
+        comparison: "A weather app that says “no data for your area” is more useful than one that guesses.",
         caption: "When data is missing, the result says so instead of looking complete.",
         description:
           "A grid fills with data, but five cells stay empty. The result reads Partial coverage, with a bar that stops short of full.",
@@ -115,6 +122,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "reply-now",
         name: "Reply now, work later",
+        comparison: "A café takes your order and gives you a number. You don't stand at the till until the coffee is made.",
         caption: "People get their answer at once. Slower work, like sending email, follows on its own.",
         description:
           "A person saves something and the app replies straight away. An email then goes through a queue and is sent separately.",
@@ -122,12 +130,13 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
         situation: "Someone saves a record, and the system emails their team about it.",
         problem: "The page waits for the email to be sent before it says “saved”.",
         fix: "Save, reply, and leave the email in a queue for a background worker.",
-        cost: "The email can fail after everyone has moved on, so it needs retries and monitoring.",
+        cost: "The email can fail after everyone has moved on, so the system has to try again, and someone has to be able to see that it failed.",
         link: liveSystem,
       },
       {
         id: "old-answer-first",
         name: "Old answer first, fresh one next",
+        comparison: "A shop keeps yesterday's price list on the wall until today's is printed.",
         caption: "The last report stays readable while a new one is prepared.",
         description:
           "An old report stays on screen while a progress bar fills below it. When the new report is ready, it takes the old one's place.",
@@ -141,18 +150,20 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "find-it-fast",
         name: "Find it without reading everything",
+        comparison: "To find one topic in a thick book, you use the index at the back. You don't read every page.",
         caption: "An index takes the database to the right row, instead of checking each one.",
         description:
           "Two copies of a table. Without an index, a marker checks eight rows one by one. With an index, it goes to the right row at once.",
         known: "Know the pattern",
         situation: "A search for one customer was quick with a hundred customers.",
         problem: "With a million, it's slow, because the database reads row after row to find one.",
-        fix: "Add an index on the field people search by. It works like the index at the back of a book.",
+        fix: "Add an index on the field people search by. It's a sorted list that points straight to the right row.",
         cost: "Each index takes space and makes saving a little slower, so add them where searches need them.",
       },
       {
         id: "load-first",
         name: "Load only what's needed",
+        comparison: "A restaurant brings your drinks and starter first. It doesn't hold everything back until dessert is ready.",
         caption: "The page shows what a visitor needs first. Everything else waits until it's needed.",
         description:
           "Six parts of a page try to load together and jam, leaving a phone screen blank. Two essential parts go first and the page appears. The other four wait for later.",
@@ -172,6 +183,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "one-app",
         name: "One app, clear boundaries",
+        comparison: "One house, separate rooms. Everyone uses the doors, and nobody knocks through a wall.",
         caption: "One application to deploy, with parts that only talk through agreed boundaries.",
         description:
           "Four modules sit inside one app. One message passes between two modules through their openings. Another is stopped by a module's wall, then goes around and uses the openings.",
@@ -185,6 +197,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "upgrade-in-steps",
         name: "Upgrade a system while it runs",
+        comparison: "Renovate a house one room at a time, and you can keep living in it.",
         caption: "Parts are replaced one at a time, so the system keeps working while it changes.",
         description:
           "A system has four old parts. They are replaced with new ones, one after another, while requests keep passing through and being answered.",
@@ -198,6 +211,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "limits",
         name: "Limits on purpose",
+        comparison: "A lift takes eight people at a time. Everyone gets up, just not all at once.",
         caption: "A burst of work is released in small batches, so it never exceeds the limit.",
         description:
           "Twelve jobs arrive at once and wait behind a quota. It lets four run at a time, until all twelve are complete.",
@@ -211,6 +225,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "separate-apps",
         name: "Separate apps, one page",
+        comparison: "A food court has one hall and many kitchens. One kitchen can change its menu without closing the others.",
         caption: "Teams build and release their own parts, and visitors see a single page.",
         description:
           "Three teams each send a part to the same page. Later, one team updates its part, and the other two don't change.",
@@ -230,6 +245,7 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "code-over-ai",
         name: "Code has the last word over AI",
+        comparison: "A driver can feel sure about going faster. The speed limiter still decides the top speed.",
         caption: "The AI suggests a score. Code limits how sure it's allowed to sound.",
         description:
           "An AI gives a confidence of 85, but there are only five reviews. Code sets a ceiling, and the score shown is 60.",
@@ -243,18 +259,20 @@ export const conceptGroups: { id: string; title: string; concepts: Concept[] }[]
       {
         id: "gradual-release",
         name: "Release to a few people first",
+        comparison: "A cook tastes the soup before serving the whole table.",
         caption: "A new version starts small, so a problem reaches a few people instead of everyone.",
         description:
           "One person in twenty gets a new version. It has a problem, so it's rolled back. After a fix it goes to one, then five, then all twenty.",
         known: "Know the pattern",
         situation: "A new version passed every test and is ready to go out.",
         problem: "Real use finds something the tests missed, and everyone gets it at once.",
-        fix: "Give it to 5% of people and watch. If it's healthy, give it to more. If not, go back.",
+        fix: "Give it to 5% of people and watch. If all is well, give it to more. If not, go back to the old version.",
         cost: "Two versions run side by side, and someone has to know which numbers to watch.",
       },
       {
         id: "spec-to-shipped",
         name: "Spec to shipped",
+        comparison: "A builder agrees the plans with you first, and an inspector checks the house before you move in.",
         caption: "AI helps at every step, and nothing ships until it passes review.",
         description:
           "An idea moves through Spec, Plan and Build to Review. Review sends it back to Build once. It then passes and is shipped.",

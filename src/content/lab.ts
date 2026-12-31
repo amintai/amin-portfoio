@@ -67,7 +67,7 @@ export const labItems: LabItem[] = [
     cover: "micro-frontends",
     status: "Proof of concept",
     summary:
-      "Explores sharing frontend capabilities between separately built apps using module federation.",
+      "Tries out building a website from small, separate apps that load together as one (module federation).",
     links: [
       { label: "Source", href: "https://github.com/amintai/micro-frontend-federation-vite" },
       {
