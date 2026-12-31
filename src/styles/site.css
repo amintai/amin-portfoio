@@ -381,36 +381,6 @@ a:hover > .arrow-left {
   color: var(--muted);
 }
 
-.flow-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 1.5rem;
-  margin-top: 0.4rem;
-}
-
-.flow-actions a,
-.flow-actions button {
-  padding: 0.5rem 0;
-}
-
-.flow-actions button {
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  cursor: pointer;
-}
-
-.flow-actions button:hover {
-  color: var(--accent-deep);
-  text-decoration-thickness: 2px;
-}
-
 /* Where each job ends up. The animations below only add the way there. */
 .job {
   fill: var(--accent);
@@ -487,6 +457,20 @@ a:hover > .arrow-left {
   margin-top: 4.5rem;
 }
 
+.lesson {
+  margin-top: 0.9rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+}
+
+.lesson p + p {
+  margin-top: 0.5rem;
+}
+
+.section-intro {
+  margin-bottom: 0.75rem;
+}
+
 .entries {
   list-style: none;
   padding: 0;
@@ -554,20 +538,158 @@ a:hover > .arrow-left {
   color: var(--accent);
 }
 
-.focus {
+.dilemmas {
   display: grid;
-  gap: 2rem 3.5rem;
+  gap: 3rem;
   margin-top: 2rem;
 }
 
-.focus p {
+.dilemma {
+  align-content: start;
+}
+
+.dilemma h3 {
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.options {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  margin-top: 1rem;
+}
+
+.options button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #bcc6d8;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.options button:hover {
+  border-color: var(--text);
+}
+
+.options [aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.mine {
+  color: var(--accent);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.answer-text p,
+.dilemma noscript p {
   margin-top: 0.6rem;
 }
 
-.columns {
+.answer-text .verdict,
+.dilemma noscript .verdict {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.answer-text a {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.45rem 0;
+}
+
+/* ReviewAI: the visitor's choice, and what it does to the answer. */
+.disagreement {
   display: grid;
-  gap: 1.25rem 3rem;
-  font-size: 1.1rem;
+  gap: 2rem;
+  margin: 2.5rem 0 3.5rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--tint);
+}
+
+.outcome > * + * {
+  margin-top: 0.75rem;
+}
+
+.outcome .verdict {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.meter {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 0.375rem;
+  background: #d3dbe8;
+}
+
+.meter-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  transition: left 0.45s var(--ease), right 0.45s var(--ease);
+}
+
+/* A dot centred on the line, for when the score doesn't move. */
+.meter-same {
+  width: 0.75rem;
+  margin-left: -0.375rem;
+}
+
+.meter-start {
+  position: absolute;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+}
+
+@media (scripting: none) {
+  .options button {
+    cursor: default;
+  }
+}
+
+/* Drawing beside the text on phones, above it on wider screens. */
+.journey {
+  display: grid;
+  gap: 2rem;
+  max-width: none;
+  margin: 2.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1.25rem;
+}
+
+.journey svg {
+  display: block;
+  width: 100%;
+}
+
+.journey-text > :last-child {
+  margin-top: 0.4rem;
 }
 
 .row .points,
@@ -963,7 +1085,25 @@ a:hover > .arrow-left {
     grid-row: 1 / span 2;
   }
 
-  .columns,
+  .journey {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+  }
+
+  .journey li {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .journey svg {
+    max-width: 11rem;
+  }
+
+  .journey-text {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
   .cards-2 {
     grid-template-columns: 1fr 1fr;
   }
@@ -973,8 +1113,27 @@ a:hover > .arrow-left {
     gap: 2rem;
   }
 
-  .focus {
+  .disagreement {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2rem;
+  }
+
+  .disagreement noscript {
+    grid-column: 1 / -1;
+  }
+
+  /* Questions, options and answers line up across the three columns. */
+  .dilemmas {
     grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 0 2.5rem;
+  }
+
+  .dilemma {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
   }
 }
 
@@ -1022,10 +1181,6 @@ a:hover > .arrow-left {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-
-  .flow-actions button {
-    display: none;
   }
 }
 
@@ -1081,6 +1236,21 @@ a:hover > .arrow-left {
 
   .flow-stage-processing {
     animation: stage-stalled 4.6s 0.4s linear;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer-text {
+    animation-name: answer-in;
+    animation-duration: 0.35s;
+    animation-timing-function: var(--ease);
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 

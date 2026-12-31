@@ -43,7 +43,7 @@ components:
 
 ## Overview
 
-The familiar clean portfolio, done precisely. It has no theme and no spectacle. The one thing it shows off is a system handling a stalled job. The styles live in `src/styles/site.css`.
+The familiar clean portfolio, done precisely. It has no theme and no spectacle. The one thing it shows off is how systems behave, in six short stories. The styles live in `src/styles/site.css`, with the stories in `src/styles/stories.css`.
 
 ## Colors
 
@@ -65,7 +65,10 @@ Buttons 8px, pictures 12px, panels 16px. No shadows.
 
 - **EntryList:** `rows` or `cards`. When an item has a link, the whole row opens it.
 - **Cover:** a real screenshot from `public/images`, or a drawing from `src/components/covers.tsx`. Drawings use a 300 by 200 field and the `c-` classes.
-- **JobFlow:** the home page diagram. It plays once, lasts five seconds, and can be replayed.
+- **HeroStories:** the home page panel. Six stories from `src/components/stories.tsx` play through once, about 40 seconds in all, then rest. Visitors can pause, pick one or replay. Each drawing uses a 400 by 348 field and rests at its ending, so it makes sense with motion off.
+- **Dilemmas:** "What would you do?" on the home page. Real situations from `src/content/dilemmas.ts`. Picking an answer shows Amin's choice and its cost. Without JavaScript the answers are already shown.
+- **Journey:** "Me in 30 seconds" on the home page. One step per role, and each drawing covers more of the system than the last. It doesn't move.
+- **Disagreement:** on the ReviewAI page. Visitors pick what Reddit and YouTube say, and the bar shows the confidence scores ReviewAI could give. The numbers come from its code.
 - **Contents:** the "On this page" links on case studies and notes.
 
 ## Do's and Don'ts
