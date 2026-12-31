@@ -825,6 +825,180 @@ a:hover > .arrow-left {
   }
 }
 
+/* The row of concepts on the home page */
+
+.concept-row {
+  margin-top: 0.5rem;
+}
+
+.concept-row ul {
+  /* Card positions are measured from the row. */
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(17rem, 78vw);
+  gap: 1.5rem;
+  max-width: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0.4rem var(--gutter) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--gutter);
+  /* The arrows and the card cut off at the edge show that there is more. */
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.concept-card {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+.concept-card .flow {
+  padding: 1.25rem;
+  transition: background 0.2s;
+}
+
+.concept-card:hover .flow {
+  background: #e8eefb;
+}
+
+.concept-card h3 {
+  margin-top: 1rem;
+}
+
+.concept-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.concept-card:hover h3 a {
+  color: var(--accent);
+}
+
+/* The whole card opens the link. */
+.concept-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+.concept-card h3 a:focus-visible {
+  outline: none;
+}
+
+.concept-card h3 a:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.concept-card .meta {
+  margin: 0.2rem 0 0.4rem;
+}
+
+.row-buttons {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.row-buttons button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #b4c0d5;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.row-buttons button:hover {
+  border-color: var(--accent);
+}
+
+.row-buttons [aria-disabled="true"],
+.row-buttons [aria-disabled="true"]:hover {
+  border-color: var(--rule);
+  color: #8794ac;
+  cursor: default;
+}
+
+@media (scripting: none) {
+  .row-buttons {
+    display: none;
+  }
+
+  .concept-row ul {
+    scrollbar-width: auto;
+  }
+}
+
+/* A drawing beside the text about it. On wider screens it stays in view while the text scrolls. */
+
+.steps [data-step] {
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--rule);
+}
+
+.steps [data-step] + [data-step] {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .prose .steps .flow {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+    margin: 0;
+    padding: 1.25rem;
+  }
+
+  .steps .flow text {
+    font-size: 23px;
+  }
+
+  .steps .flow .flow-note {
+    font-size: 19px;
+  }
+
+  .steps [data-step] {
+    display: flex;
+    align-items: center;
+    min-height: 11rem;
+    transition: border-color 0.25s;
+  }
+
+  .steps [data-step] + [data-step] {
+    margin-top: 0;
+  }
+
+  .steps .reading-now {
+    border-color: var(--accent);
+  }
+
+  .steps [data-on] {
+    transition: fill 0.25s, stroke 0.25s;
+  }
+
+  .steps .lit {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+
+  .steps .flow-stage.lit {
+    fill: #dbe5fd;
+  }
+}
+
 /* Pictures */
 
 .frame {

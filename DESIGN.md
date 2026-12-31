@@ -67,6 +67,8 @@ Buttons 8px, pictures 12px, panels 16px. No shadows.
 - **Cover:** a real screenshot from `public/images`, or a drawing from `src/components/covers.tsx`. Drawings use a 300 by 200 field and the `c-` classes.
 - **HeroStories:** the home page panel. The five strongest concepts play through once, about 33 seconds in all, then rest. Visitors can pause, pick one or replay. Each drawing uses a 400 by 348 field and rests at its ending, so it makes sense with motion off.
 - **Concepts:** `/concepts` explains 16 ideas from `src/content/concepts.ts`, with drawings from `src/components/drawings.tsx`. Each drawing plays once when reached. Each idea says how Amin knows it, and stays "Know the pattern" until he confirms using it.
+- **ConceptRow:** "Ideas I work with" on the home page. All 16 concepts in a row that scrolls sideways with the browser's own scrolling. A drawing plays while its card is pointed at or focused. The five from the hero come last.
+- **Steps:** a drawing paired with the text about it, written in Markdown as a `.steps` block. The drawing stays in view on wider screens and lights the part being read. Used in the geospatial case study.
 - **Dilemmas:** "What would you do?" on the home page. Real situations from `src/content/dilemmas.ts`. Picking an answer shows Amin's choice and its cost. Without JavaScript the answers are already shown.
 - **Journey:** "Me in 30 seconds" on the home page. One step per role, and each drawing covers more of the system than the last. It doesn't move.
 - **Disagreement:** on the ReviewAI page. Visitors pick what Reddit and YouTube say, and the bar shows the confidence scores ReviewAI could give. The numbers come from its code.
