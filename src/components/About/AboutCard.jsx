@@ -15,6 +15,7 @@ function AboutCard() {
               className="link-info"
               href="https://www.tntra.io/"
               target="_blank"
+              rel="noopener noreferrer"
             >
               Tntra
             </a>
